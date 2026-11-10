@@ -739,20 +739,69 @@
 
 #------------------------------------- 10 Noyabr Mavzu: Stringlar oxirgi mavzu
 
-print("Salom","Dunyo", sep="-")
-print("a2 malumot", end="->")
-print("a2 malumot")
-a = "dastur"
-print(a.find("dasrurr"))
-print(a.find("a"))
-print(a.find("a"))
-print(a.find("a"))
+# print("Salom","Dunyo", sep="-")
+# print("a2 malumot", end="->")
+# print("a2 malumot")
+# a = "dastur"
+# print(a.find("dasrurr"))
+# print(a.find("a"))
+# print(a.find("a"))
+# print(a.find("a"))
 
-#Python - Stringlar: Dastur ichidan unli xarf nechtaligini qanday topadi
-matn = "Assalomu alaykum, Aka yaxshimisiz"
-unlilar = "aeuio'a" 
-sanoq = 0
-for harf in matn:
-    if harf in unlilar:
-        sanoq += 1
-print("Unli harflar soni:", sanoq)
+# #Python - Stringlar: Dastur ichidan unli xarf nechtaligini qanday topadi
+
+
+
+# matn = "Assalomu alaykum, Aka yaxshimisiz"
+# unlilar = "aeuio'a" 
+# sanoq = 0
+# for harf in matn:
+#     if harf in unlilar:
+#         sanoq += 1
+# print("Unli harflar soni:", sanoq)
+
+
+
+
+# -------------------------------------------String bilan ishlash metodlari-------------------------------------------
+
+# Python'da stringlar bilan ishlash uchun ko‘plab metodlar mavjud.
+
+
+# upper() - Harflarni katta qiladi
+
+# lower() - Harflarni kichik qiladi
+
+# title() - Har bir so‘z boshini katta qiladi
+
+# capitalize() - Birinchi harfni katta qiladi
+
+# replace() - Matnni almashtiradi
+
+# strip() - Ortiqcha bo‘sh joylarni olib tashlaydi
+
+# find() - Belgining o‘rnini topadi
+
+
+
+#-------------------------------------------Operatori yordamida formatlash-------------------------------------------
+#Bu usulda maxsus belgilar orqali o‘zgaruvchilar matnga joylashtiriladi.
+
+
+
+# %s - String (matn)
+
+# %d - Butun son
+
+# %f - Haqiqiy son
+
+# %.2f - Verguldan keyin 2 ta raqam
+
+
+
+a = "KiCHik"
+print(a.lower()) # 
+print(a.upper())
+print(a.title())
+print(a.capitalize())
+print(a.replace("a","A",1))
