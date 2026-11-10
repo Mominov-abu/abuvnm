@@ -872,9 +872,18 @@
 
 
 
-print(chr(1114111))
-print(ord("1"))
+# print(chr(1114111))
+# print(ord("1"))
 
-for i in range(12000,13000):
-    print(chr(i))
-print(ord()+1)
+# for i in range(12000,13000):
+#     print(chr(i))
+# print(ord("㋅")+1)
+
+
+print(ord("💻"))
+
+print("\U0001F680")  # 🚀
+print("\U0001F40B")  # 🐍
+0
+print(ord("🚀"))    
+print(ord("🐍"))     
