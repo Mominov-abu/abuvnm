@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI-Vault — Premium Shablonlar va UI Komponentlar</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast">Kodni nusxaladingiz!</div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo"><i class="fa-solid fa-code"></i> UI-Vault</div>
+    <nav class="nav-links">
+      <a href="#templates">Shablonlar</a>
+      <a href="#components">UI Komponentlar</a>
+      <a href="#pricing">Narxlar</a>
+      <a href="#my-downloads" onclick="renderMyDownloads()"><i class="fa-solid fa-folder-open"></i> Fayllarim</a>
+    </nav>
+    <div class="user-status">
+      <span id="user-badge" class="badge-status">Free Account</span>
+      <button onclick="openModal('modal-pricing')" class="btn-primary">Pro-ga o'tish</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>Zamonaviy Veb-sayt Shablonlari va UI Komponentlar</h1>
+    <p>Tayyor HTML/CSS/JS kodlar yordamida loyihangizni 10x tezroq yarating va ishga tushiring.</p>
+    <div class="search-bar">
+      <input type="text" id="search-input" placeholder="Shablon yoki komponent nomini kiriting..." onkeyup="filterItems()">
+      <button><i class="fa-solid fa-magnifying-glass"></i></button>
+    </div>
+  </section>
+
+  <!-- Shablonlar Katalogi -->
+  <section class="section" id="templates">
+    <div class="section-header">
+      <h2>Tayyor Landing Page Shablonlari</h2>
+      <div class="filter-tabs">
+        <button class="tab-btn active" onclick="filterCategory('all', this)">Barchasi</button>
+        <button class="tab-btn" onclick="filterCategory('business', this)">Biznes</button>
+        <button class="tab-btn" onclick="filterCategory('portfolio', this)">Portfolio</button>
+        <button class="tab-btn" onclick="filterCategory('e-commerce', this)">Do'kon</button>
+      </div>
+    </div>
+
+    <div class="template-grid" id="templates-container">
+      <!-- JavaScript orqali dinamik yuklanadi -->
+    </div>
+  </section>
+
+  <!-- UI Komponentlar -->
+  <section class="section" id="components">
+    <h2>Interaktiv UI Komponentlar</h2>
+    <p class="subtitle">Kodni bir bosish bilan nusxalang va o'z loyihangizda ishlating.</p>
+    
+    <div class="component-grid" id="components-container">
+      <!-- JavaScript orqali dinamik yuklanadi -->
+    </div>
+  </section>
+
+  <!-- Narxlar Paneli -->
+  <section class="section pricing-section" id="pricing">
+    <h2>Oddiy va Shaffof Narxlar</h2>
+    <p class="subtitle">O'zingizga mos tarifni tanlang va resurslardan to'liq foydalaning.</p>
+    
+    <div class="pricing-grid">
+      <div class="price-card">
+        <h3>Bepul (Free)</h3>
+        <div class="price">$0 <span>/ umrbod</span></div>
+        <ul>
+          <li><i class="fa-solid fa-check"></i> 10+ Bepul UI Komponentlar</li>
+          <li><i class="fa-solid fa-check"></i> 1 ta Bepul Portfolio Shablon</li>
+          <li><i class="fa-solid fa-xmark"></i> Pro Shablonlar</li>
+          <li><i class="fa-solid fa-xmark"></i> Premium Yordam</li>
+        </ul>
+        <button class="btn-secondary" style="width: 100%;">Amaldagi Tarif</button>
+      </div>
+
+      <div class="price-card featured">
+        <div class="pop-tag">OMMABOP</div>
+        <h3>Pro Obuna</h3>
+        <div class="price">$12 <span>/ oyiga</span></div>
+        <ul>
+          <li><i class="fa-solid fa-check"></i> Barcha UI Komponentlar</li>
+          <li><i class="fa-solid fa-check"></i> Cheksiz PRO Shablonlar</li>
+          <li><i class="fa-solid fa-check"></i> Tijorat litsenziyasi</li>
+          <li><i class="fa-solid fa-check"></i> VIP Yordam va Yangilanishlar</li>
+        </ul>
+        <button class="btn-primary" style="width: 100%;" onclick="buyProSubscription()">Pro-ga O'tish</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal: Live Demo Preview -->
+  <div id="modal-demo" class="modal">
+    <div class="modal-content demo-modal-content">
+      <div class="modal-header">
+        <h3 id="demo-title">Live Demo Preview</h3>
+        <div class="device-toggle">
+          <button onclick="setDevice('desktop')"><i class="fa-solid fa-desktop"></i> Desktop</button>
+          <button onclick="setDevice('mobile')"><i class="fa-solid fa-mobile-screen-button"></i> Mobile</button>
+        </div>
+        <span class="close-btn" onclick="closeModal('modal-demo')">&times;</span>
+      </div>
+      <div class="modal-body demo-body" id="demo-container">
+        <!-- Live HTML iframe/view render bo'ladi -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: To'lov Simulyatori -->
+  <div id="modal-pay" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Xaridni Tasdiqlash</h3>
+        <span class="close-btn" onclick="closeModal('modal-pay')">&times;</span>
+      </div>
+      <div class="modal-body">
+        <div class="checkout-summary">
+          <p>Mahsulot: <strong id="pay-item-name">--</strong></p>
+          <p>Narxi: <strong id="pay-item-price">--</strong></p>
+        </div>
+        <form id="payment-form" onsubmit="processPayment(event)">
+          <div class="form-group">
+            <label>Karta Raqami</label>
+            <input type="text" placeholder="8600 0000 0000 0000" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Amal Qilish Mudiati</label>
+              <input type="text" placeholder="12/28" required>
+            </div>
+            <div class="form-group">
+              <label>CVV/CVC</label>
+              <input type="password" placeholder="123" required>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%; margin-top:15px;">To'lovni Amalga Oshirish</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-my-files" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Mening Yuklab Olingan Fayllarim</h3>
+        <span class="close-btn" onclick="closeModal('modal-my-files')">&times;</span>
+      </div>
+      <div class="modal-body">
+        <div id="my-files-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
