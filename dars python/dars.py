@@ -799,24 +799,82 @@
 
 
 
-a = "KiCHik"
-print(a.lower()) # ------ Harflarni kichik qiladi
-print(a.upper())    # ------ Harflarni katta qiladi
-print(a.title())    # ------ Har bir so‘z boshini katta qiladi
-print(a.capitalize())   # ------ Birinchi harfni katta qiladi
-print(a.swapcase())     # ------ 
-print(a.replace("a","*"))   # ------ Matnni almashtiradi
-print(a.replace("a","A",1))     # ------ Matnni almashtiradi
-print(a.strip())    # ------ Ortiqcha bo‘sh joylarni olib tashlaydi
+# a = "KiCHik"
+# print(a.lower()) # ------ Harflarni kichik qiladi
+# print(a.upper())    # ------ Harflarni katta qiladi
+# print(a.title())    # ------ Har bir so‘z boshini katta qiladi
+# print(a.capitalize())   # ------ Birinchi harfni katta qiladi
+# print(a.swapcase())     # ------ 
+# print(a.replace("a","*"))   # ------ Matnni almashtiradi
+# print(a.replace("a","A",1))     # ------ Matnni almashtiradi
+# print(a.strip())    # ------ Ortiqcha bo‘sh joylarni olib tashlaydi
 
-ortiqcha = "    new  year     "
-print("[" + ortiqcha + "]")
-print("[" + ortiqcha.strip() + "]")
-print("[" + ortiqcha.lstrip() + "]")
-print("[" + ortiqcha.rstrip + "]")
-
-
-print("anor,olma,uzum,nok" .split(","))
-"Umarbek" == "     Umarbek   "
+# ortiqcha = "    new  year     "
+# print("[" + ortiqcha + "]")
+# print("[" + ortiqcha.strip() + "]")
+# print("[" + ortiqcha.lstrip() + "]")
+# print("[" + ortiqcha.rstrip + "]")
 
 
+# print("anor,olma,uzum,nok" .split(","))
+# "Umarbek" == "     Umarbek   "
+
+
+#---------------------------------------Shartlar----------------------------------------
+
+
+
+
+
+# --1-- isalnum()— Matn faqat harflar va raqamlardan iboratligini tekshiradi.
+#Ichida bo'shliq yoki tinish belgilari bo'lsa,noto'g'ri (False) natija beradi.
+
+
+# --2-- isalpha()— Matn faqat harflardan iborat kitob tekshiradi.Raqam yoki belgi bo'lsa,noto'g'ri dedi.
+
+# --3-- isdigit()— Matn faqat standart raqamlardan iboratligini tekshiradi.
+
+# --4-- raqamli()— Matn raqamlardan iboratligini tekshiradi,lekin isdigit'dan
+#farqli o'laroq rim raqamlari yoki ko'rsatkichlari kabi maxsus raqamlarni ham imkoniga ega.
+
+# --5-- ikkilik()— Matn faqat 0 dan 9 gacha bo'lgan oddiy o'nlik raqamlardan iborat bo'lgan tekshiradi.
+
+# --6-- islower()— Matndagi barcha harflar kichik harfda yozilganini tekshiradi.
+
+# --7-- isupper()- Matndagi barcha harflar katta harfda yozilganini tekshiradi.
+
+# --8-- istal()— Matndagi har bir so'zning faqat birinchi harfi katta,qolganlari kichik harfda 
+#tekshiradi (sarlavha ko'rinishi).
+
+# --9-- isspace()— Matn faqat bo'lishlar,tab yoki yangi qatordan tarkib tekshiradi.
+
+# --10-- identifikator()— Matn Python dasturlash tilida o'zgaruvchi nomi bo'lgan mezonlariga
+#  mos kelishini tekshiradi (masalan,raqam bilan boshlanmagan va ularga tegishlisiz).
+
+# --11-- chop etilishi mumkin()- Matndagi barcha asboblar ekranda ko'rin va chop etgan 
+#yaroqli natijalar tekshiradi (yangi qatortashlash kabi yashiringa notog'ri natija beradi).
+
+
+
+# if "2026".isdigit():
+#     print(int("2026"))
+# else:
+#     print(int("int turida emas"))
+
+
+# print("Kiber 5 guruh".isdigit()):
+
+# kod = input("Pind Kod")
+# if len(kod) == 4 and kod.isdigit():
+#     print("Pin kod qabul qilindi")
+# else:
+#     print("Pin kod 4 raqamndan iborat bolishi kerak")
+
+
+
+print(chr(1114111))
+print(ord("1"))
+
+for i in range(12000,13000):
+    print(chr(i))
+print(ord()+1)
