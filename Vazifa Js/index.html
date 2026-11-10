@@ -9,7 +9,6 @@
 </head>
 <body>
 
-
     <nav class="navbar">
         <a href="#" class="nav-item active">Hot Coffee</a>
         <a href="#" class="nav-item">Cold Coffee</a>
@@ -18,16 +17,29 @@
     </nav>
 
     <div class="container">
-
         <h2 class="section-title">Our Special Coffee</h2>
-        <div class="cards-grid" id="coffee-grid">
-  
-        </div>
+        <div class="cards-grid" id="coffee-grid"></div>
 
-       
         <h2 class="section-title">Our Special Disert</h2>
-        <div class="cards-grid" id="dessert-grid">
+        <div class="cards-grid" id="dessert-grid"></div>
+    </div>
 
+    <div class="modal-overlay" id="order-modal">
+        <div class="modal-card">
+            <h3 class="modal-title" id="modal-item-title">Mahsulot nomi</h3>
+            <img id="modal-item-img" src="" alt="Mahsulot rasmi" class="modal-img">
+            <p class="modal-price" id="modal-item-price">Rs.200</p>
+            
+            <div class="quantity-control">
+                <button type="button" class="qty-btn" id="decrease-qty">-</button>
+                <span id="item-qty">1</span>
+                <button type="button" class="qty-btn" id="increase-qty">+</button>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn btn-confirm" id="confirm-order-btn">Sotib olish</button>
+                <button type="button" class="btn btn-cancel" id="cancel-order-btn">Bekor qilish</button>
+            </div>
         </div>
     </div>
 
