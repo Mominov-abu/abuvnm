@@ -880,10 +880,21 @@
 # print(ord("㋅")+1)
 
 
-print(ord("💻"))
+# print(ord("💻"))
 
-print("\U0001F680")  # 🚀
-print("\U0001F40B")  # 🐍
-0
-print(ord("🚀"))    
-print(ord("🐍"))     
+# print("\U0001F680")  # 🚀
+# print("\U0001F40B")  # 🐍
+# 0
+# print(ord("🚀"))    
+# print(ord("🐍"))     
+
+
+
+
+#
+matn = "salom dunyo, salom"
+belgi = "s"
+print(f"'{belgi}' belgisining indekslari")
+for i in range(len(matn)):
+    if matn[i] == belgi:
+        print(i)
