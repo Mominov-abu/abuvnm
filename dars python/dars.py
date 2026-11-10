@@ -735,3 +735,24 @@
 
 # print("Katta harflar:", katta)
 # print("Kichik harflar:", kichik)
+
+
+#------------------------------------- 10 Noyabr Mavzu: Stringlar oxirgi mavzu
+
+print("Salom","Dunyo", sep="-")
+print("a2 malumot", end="->")
+print("a2 malumot")
+a = "dastur"
+print(a.find("dasrurr"))
+print(a.find("a"))
+print(a.find("a"))
+print(a.find("a"))
+
+#Python - Stringlar: Dastur ichidan unli xarf nechtaligini qanday topadi
+matn = "Assalomu alaykum, Aka yaxshimisiz"
+unlilar = "aeuio'a" 
+sanoq = 0
+for harf in matn:
+    if harf in unlilar:
+        sanoq += 1
+print("Unli harflar soni:", sanoq)
