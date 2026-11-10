@@ -800,8 +800,23 @@
 
 
 a = "KiCHik"
-print(a.lower()) # 
-print(a.upper())
-print(a.title())
-print(a.capitalize())
-print(a.replace("a","A",1))
+print(a.lower()) # ------ Harflarni kichik qiladi
+print(a.upper())    # ------ Harflarni katta qiladi
+print(a.title())    # ------ Har bir so‘z boshini katta qiladi
+print(a.capitalize())   # ------ Birinchi harfni katta qiladi
+print(a.swapcase())     # ------ 
+print(a.replace("a","*"))   # ------ Matnni almashtiradi
+print(a.replace("a","A",1))     # ------ Matnni almashtiradi
+print(a.strip())    # ------ Ortiqcha bo‘sh joylarni olib tashlaydi
+
+ortiqcha = "    new  year     "
+print("[" + ortiqcha + "]")
+print("[" + ortiqcha.strip() + "]")
+print("[" + ortiqcha.lstrip() + "]")
+print("[" + ortiqcha.rstrip + "]")
+
+
+print("anor,olma,uzum,nok" .split(","))
+"Umarbek" == "     Umarbek   "
+
+
