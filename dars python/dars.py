@@ -1051,3 +1051,216 @@
 #     print("Bu Python fayli (.py bilan tugaydi).")
 # else:
 #     print("Bu Python fayli emas.")
+
+
+
+
+
+
+# 4. Index nima?
+
+# Javob: Ro‘yxatdagi elementning tartib raqami. Index 0 dan boshlanadi.
+
+# 5. append() nima qiladi?
+
+# Javob: Ro‘yxat oxiriga yangi element qo‘shadi.
+
+# 6. insert() nima qiladi?
+
+# Javob: Belgilangan indeksga yangi element qo‘shadi.
+
+# 7. remove() nima qiladi?
+
+# Javob: Berilgan qiymatni ro‘yxatdan o‘chiradi.
+
+# 8. pop() nima qiladi?
+
+# Javob: Elementni indeks bo‘yicha o‘chiradi. Indeks berilmasa, oxirgi elementni o‘chiradi.
+
+# 9. clear() nima qiladi?
+
+# Javob: Ro‘yxatdagi barcha elementlarni o‘chiradi.
+
+# 10. copy() nima qiladi?
+
+# Javob: Ro‘yxatning nusxasini yaratadi.
+
+# 11. extend() nima qiladi?
+
+# Javob: Boshqa ro‘yxat elementlarini mavjud ro‘yxatga qo‘shadi.
+
+# 12. range() nima?
+
+# Javob: Sonlar ketma-ketligini hosil qiladi.
+
+# 34. append() matritsada nima qiladi?
+
+# Javob: Matritsaga yangi satr yoki element qo‘shadi.
+
+# 35. Transponirlash nima?
+
+# Javob: Matritsaning satrlarini ustunlarga, ustunlarini esa satrlarga almashtirish.
+
+# 36. split() nima qiladi?
+
+# Javob: Matnni belgilangan ajratuvchi bo‘yicha qismlarga ajratib, ro‘yxat hosil qiladi.
+# a = "salom,alik,xayr"print(a.split(","))
+
+
+
+# Natija: ['salom', 'alik', 'xayr']
+
+# 3. Stringlar (Matnlar)
+
+
+
+
+
+
+
+
+
+
+# 37. String nima?
+
+# Javob: Matnli ma'lumotlar turi. Python'da qo‘shtirnoq yoki birtirnoq ichida yoziladi.
+# ism = "Abu"
+
+
+
+# 38. String qanday belgilanadi?
+
+# Javob: ' ' yoki " " yordamida.
+
+# 39. upper() nima qiladi?
+
+# Javob: Barcha harflarni katta harfga o‘zgartiradi.
+
+# 40. lower() nima qiladi?
+
+# Javob: Barcha harflarni kichik harfga o‘zgartiradi.
+
+# 41. title() nima qiladi?
+
+# Javob: Har bir so‘zning birinchi harfini katta qiladi.
+
+# 42. capitalize() nima qiladi?
+
+# Javob: Faqat matnning birinchi harfini katta qiladi.
+
+# 43. swapcase() nima qiladi?
+
+# Javob: Katta harflarni kichik, kichik harflarni katta qiladi.
+
+# 44. replace() nima qiladi?
+
+# Javob: Matndagi bir qiymatni boshqasiga almashtiradi.
+
+# 45. strip() nima qiladi?
+
+# Javob: Matn boshidagi va oxiridagi ortiqcha bo‘sh joylarni olib tashlaydi.
+
+# 46. find() nima qiladi?
+
+# Javob: Matndan belgi yoki so‘zni qidirib, birinchi indeksini qaytaradi. Topilmasa -1 qaytaradi.
+
+# 47. rfind() nima qiladi?
+
+# Javob: Belgining oxirgi uchragan indeksini topadi.
+
+# 48. Slicing nima?
+
+# Javob: Matn yoki ro‘yxatning ma'lum bir qismini ajratib olish.
+# matn = "Python"print(matn[0:3])
+
+
+
+# Natija: Pyt
+
+# 49. [::-1] nima qiladi?
+
+# Javob: Matnni teskari tartibda chiqaradi.
+
+# 50. Palindrom nima?
+
+# Javob: Oldidan ham, orqasidan ham bir xil o‘qiladigan so‘z.
+
+# Misol: kiyik, non.
+
+# 51. isalpha() nima qiladi?
+
+# Javob: Matn faqat harflardan iboratligini tekshiradi.
+
+# 52. isdigit() nima qiladi?
+
+# Javob: Matn raqamlardan iboratligini tekshiradi.
+
+# 53. isalnum() nima qiladi?
+
+# Javob: Matn faqat harflar va raqamlardan iboratligini tekshiradi.
+
+# 54. islower() nima qiladi?
+
+# Javob: Harflarning kichik harfda ekanligini tekshiradi.
+
+# 55. isupper() nima qiladi?
+
+# Javob: Harflarning katta harfda ekanligini tekshiradi.
+
+# 56. isspace() nima qiladi?
+
+# Javob: Matn faqat bo‘sh joylardan iboratligini tekshiradi.
+
+# 57. startswith() nima qiladi?
+
+# Javob: Matn berilgan belgi yoki so‘z bilan boshlanishini tekshiradi.
+
+# 58. endswith() nima qiladi?
+
+# Javob: Matn berilgan belgi yoki so‘z bilan tugashini tekshiradi.
+
+# 59. ord() nima qiladi?
+
+# Javob: Belgining Unicode kodini qaytaradi.
+
+# 60. chr() nima qiladi?
+
+# Javob: Unicode kod orqali belgini chiqaradi.
+
+# 4. Formatlash va qo‘shimcha tushunchalar
+# 61. %s nima?
+
+# Javob: Matnni formatlash uchun ishlatiladi.
+
+# 62. %d nima?
+
+# Javob: Butun sonni formatlash uchun ishlatiladi.
+
+# 63. %f nima?
+
+# Javob: Haqiqiy sonni formatlash uchun ishlatiladi.
+
+# 64. %.2f nima?
+
+# Javob: Verguldan keyin 2 ta raqam chiqaradi.
+
+# 65. sep nima?
+
+# Javob: print() ichidagi qiymatlar orasiga qanday belgi qo‘yilishini belgilaydi.
+# print("Salom", "Dunyo", sep="-")
+
+
+
+# Natija: Salom-Dunyo
+
+# 66. end nima?
+
+# Javob: print() oxirida nima chiqarilishini belgilaydi. Standart holatda yangi qatorga o‘tadi.
+
+# 67. abs() nima qiladi?
+
+# Javob: Sonning modulini, ya'ni musbat qiymatini qaytaradi.
+
+# 68. any() nima qiladi?
+
+# Javob: Berilgan elementlardan kamida bittasi rost bo‘lsa, True qaytaradi.
