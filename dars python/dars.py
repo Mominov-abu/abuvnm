@@ -1040,14 +1040,14 @@
 # ------------------------ 22. Fayl nomi kiritiladi. Uning kengaytmasini aniqlang 
 #(masalan, "hisobot.docx" → "docx") va ".py"bilan tugashini qayta ishlash.
 
-fayl_nomi = "script.py"
-if "." in fayl_nomi:
-    kengaytma = fayl_nomi.split(".")[-1]
-    print(f"Fayl kengaytmasi: {kengaytma}")
-else:
-    print("Kengaytma topilmadi.")
+# fayl_nomi = "script.py"
+# if "." in fayl_nomi:
+#     kengaytma = fayl_nomi.split(".")[-1]
+#     print(f"Fayl kengaytmasi: {kengaytma}")
+# else:
+#     print("Kengaytma topilmadi.")
 
-if fayl_nomi.endswith(".py"):
-    print("Bu Python fayli (.py bilan tugaydi).")
-else:
-    print("Bu Python fayli emas.")
+# if fayl_nomi.endswith(".py"):
+#     print("Bu Python fayli (.py bilan tugaydi).")
+# else:
+#     print("Bu Python fayli emas.")
