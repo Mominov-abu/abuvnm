@@ -891,10 +891,52 @@
 
 
 
-#
+# ------------------------ 11. Matnda berilgan belgining barcha uchragan indekslarini chiqaring.
 matn = "salom dunyo, salom"
 belgi = "s"
 print(f"'{belgi}' belgisining indekslari")
 for i in range(len(matn)):
     if matn[i] == belgi:
         print(i)
+
+
+# ------------------------ 12. Matndagi katta va kichik harflar sonini topping.
+matn = "Salom Dunyo 2026!"
+katta_soni = 0
+kichik_soni = 0
+
+for harf in matn:
+    if harf.isupper():
+        katta_soni += 1
+    elif harf.islower():
+        kichik_soni += 1
+
+print(f"Katta harflar soni: {katta_soni}")
+print(f"Kichik harflar soni: {kichik_soni}")
+
+# ------------------------ 13. Matndagi barcha probellarni chiziq ( _) belgisiga bog'lanish.
+
+matn = "Python dasturlash tili juda qiziqarli"
+yangi_matn = matn.replace(" ", "_")
+print(yangi_matn)
+
+
+# ------------------------ 14. Matndagi barcha raqamlarni o'chirib, qolgan qiymatlardan yangi satr hosil qiling.
+matn = "Ozbekiston buyuk davlat 1-oktabr"
+yangi_matn = ""
+
+for belgi in matn:
+    if not belgi.isdigit():
+        yangi_matn += belgi
+
+print(yangi_matn)
+
+# ------------------------ 15. Matnning har bir so'zini bosh harf bilan yozing ( title()) va
+# natijani barcha harflari katta bo'lgan ko'rinish bilan birga chiqaring.
+
+matn = "python dasturlash tili"
+title_matn = matn.title()
+katta_matn = matn.upper()
+
+print(f"Title ko'rinishi: {title_matn}")
+print(f"Barcha harflari katta: {katta_matn}")
