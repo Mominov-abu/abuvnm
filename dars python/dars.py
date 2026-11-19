@@ -1284,32 +1284,34 @@
 # natija() metodi joriy qiymatni qaytarsin; nolga bolishda xabar chiqsin.
 
 
-class Kalkulyator:
-    def __init__(self, qiymat=0):
-        self.qiymat = qiymat
-    def qosh(self, son):
-        self.qiymat += son
-        return self
-    def kopaytir(self, son):
-        self.qiymat *= son
-        return self
-    def bol(self, son):
-        if son == 0:
-            print("Xatolik: nolga bolma kuchuk")
-            return self
-        self.qiymat /= son
-        return self
-    def natija(self):
-        return self.qiymat
+# class Kalkulyator:
+#     def __init__(self, qiymat=0):
+#         self.qiymat = qiymat
+#     def qosh(self, son):
+#         self.qiymat += son
+#         return self
+#     def kopaytir(self, son):
+#         self.qiymat *= son
+#         return self
+#     def bol(self, son):
+#         if son == 0:
+#             print("Xatolik: nolga bolma kuchuk")
+#             return self
+#         self.qiymat /= son
+#         return self
+#     def natija(self):
+#         return self.qiymat
 
-hisob = Kalkulyator(10)
-yakun = hisob.qosh(5).kopaytir(2).bol(3).natija()
-print("Natija:", yakun)
+# hisob = Kalkulyator(10)
+# yakun = hisob.qosh(5).kopaytir(2).bol(3).natija()
+# print("Natija:", yakun)
 
-hisob.bol(0)
-print("Joriy qiymat:", hisob.natija())
+# hisob.bol(0)
+# print("Joriy qiymat:", hisob.natija())
 
-
+#robot yaratishni (x,y kordinatlar):
+#yur(yonalish, qadam) metodi "yuqoriga", "pastga", "chapga", "
+#o'nga" yonalishlarda xarakatlansin joylashuv() metodi kordinatlarini qaytarsin
 
 
 
