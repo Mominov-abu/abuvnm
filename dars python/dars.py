@@ -1315,34 +1315,51 @@
 
 
 
-class Robot:
-    def __init__(self, x=0, y=0):
-        self.x = x
-        self.y = y
-    def yur(self, yonalish, qadam=1):
-        if yonalish == "yuqoriga":
-            self.y += qadam
-        elif yonalish == "pastga":
-            self.y -= qadam
-        elif yonalish == "chapga":
-            self.x -= qadam
-        elif yonalish == "o'nga":
-            self.x += qadam
-        else:
-            print(f"Noma'lum yo'nalish: {yonalish}")
+# class Robot:
+#     def __init__(self, x=0, y=0):
+#         self.x = x
+#         self.y = y
+#     def harakat(self, yonalish, qadam):
+#         if yonalish == "yuqoriga":
+#             self.y += qadam
+#         elif yonalish == "pastga":
+#             self.y -= qadam
+#         elif yonalish == "chapga":
+#             self.x -= qadam
+#         elif yonalish == "o'nga":
+#             self.x += qadam
+#         else:
+#             print(f"Nomalum yonalish: {yonalish}")
+#         return self
+#     def joylashuv(self):
+#         return (self.x, self.y)
+# r = Robot()
+# r.harakat("yuqoriga", 3).harakat("o'nga", 4).harakat("pastga", 1)
+# print("Joriy koordinatalar:", r.joylashuv())
+
+
+
+#matin classida tozalash(), kichik() va teskari() metodlarini 
+#return self bilan yozing va ularni zanjir korinishida chiqaring
+
+
+class Matn:
+    def __init__(self, matn):
+        self.matn = matn
+    def tozalash(self):
+        self.matn.join(self.matn.split())
         return self
-    def joylashuv(self):
-        return (self.x, self.y)
-r = Robot()
-r.yur("yuqoriga", 3).yur("o'nga", 4).yur("pastga", 1)
-print("Joriy koordinatalar:", r.joylashuv())
-
-
-
-
-
-
-
+    def kichik(self):
+        self.matn = self.matn.lower()
+        return self
+    def teskari(self):
+        self.matn = self.matn[::-1]
+        return self
+    def natija(self):
+        return self.matn
+m = Matn("   OzbeKisTon   BUyuK   DavLAt   ")
+yakun = m.tozalash().kichik().teskari().natija()
+print(yakun)
 
 
 
