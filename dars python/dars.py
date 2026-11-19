@@ -1252,3 +1252,53 @@
 # 68. any() nima qiladi?
 
 # Javob: Berilgan elementlardan kamida bittasi rost bo‘lsa, True qaytaradi.
+
+
+#ichki parametrlar
+
+
+class Salary:
+    def __init__(self, xodim_ism,salar=0,valyuta="0"):
+        self.x_i = xodim_ism
+        self.sal = salar
+        self.val = valyuta 
+
+#10% oshgan xolat
+
+def oshirish(self):
+    return 1.1*self.sal
+
+def soliq(self):
+    return 0.12*self.sal
+
+def hisobot(self):
+    print(f"""{self.x_i} bir oy davomida {self.sal} {self.val} oladi. oshgan oylik - {self.oshirish()} daromat soligi - {self.soliq()} """)
+on1 = Salary("Abu", 800)
+print(on1.oshirish())
+print(on1.soliq())
+on1.hisobot()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
