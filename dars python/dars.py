@@ -1257,33 +1257,57 @@
 #ichki parametrlar
 
 
-class Salary:
-    def __init__(self, xodim_ism,salar=0,valyuta="0"):
-        self.x_i = xodim_ism
-        self.sal = salar
-        self.val = valyuta 
+# class Salary:
+#     def __init__(self, xodim_ism,salar=0,valyuta="0"):
+#         self.x_i = xodim_ism
+#         self.sal = salar
+#         self.val = valyuta 
 
-    #10% oshgan xolat
-    
-    def oshirish(self):
-        return 1.1*self.sal
-    
-    def soliq(self):
-        return 0.12*self.sal
-    
-    def hisobot(self):
-        print(f"""{self.x_i} bir oy davomida {self.sal} {self.val} oladi. oshgan oylik - {self.oshirish()} daromat soligi - {self.soliq()} """)
-ob1 = Salary("Abu", 800)
-print(ob1.oshirish())
-print(ob1.soliq())
-ob1.hisobot()
+#     #10% oshgan xolat
 
+#     def oshirish(self):
+#         return 1.1*self.sal
 
+#     def soliq(self):
+#         return 0.12*self.sal
+
+#     def hisobot(self):
+#         print(f"""{self.x_i} bir oy davomida {self.sal} {self.val} oladi. oshgan oylik - {self.oshirish()} daromat soligi - {self.soliq()} """)
+# ob1 = Salary("Abu", 800)
+# print(ob1.oshirish())
+# print(ob1.soliq())
+# ob1.hisobot()
 
 
 
+#kalkulyator clasnini yarating: qosh, kopaytir, bol modellari return self qilib,
+# natija() metodi joriy qiymatni qaytarsin; nolga bolishda xabar chiqsin.
 
 
+class Kalkulyator:
+    def __init__(self, qiymat=0):
+        self.qiymat = qiymat
+    def qosh(self, son):
+        self.qiymat += son
+        return self
+    def kopaytir(self, son):
+        self.qiymat *= son
+        return self
+    def bol(self, son):
+        if son == 0:
+            print("Xatolik: nolga bolma kuchuk")
+            return self
+        self.qiymat /= son
+        return self
+    def natija(self):
+        return self.qiymat
+
+hisob = Kalkulyator(10)
+yakun = hisob.qosh(5).kopaytir(2).bol(3).natija()
+print("Natija:", yakun)
+
+hisob.bol(0)
+print("Joriy qiymat:", hisob.natija())
 
 
 
