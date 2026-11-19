@@ -1274,6 +1274,7 @@ def soliq(self):
 def hisobot(self):
     print(f"""{self.x_i} bir oy davomida {self.sal} {self.val} oladi. oshgan oylik - {self.oshirish()} daromat soligi - {self.soliq()} """)
 on1 = Salary("Abu", 800)
+
 print(on1.oshirish())
 print(on1.soliq())
 on1.hisobot()
