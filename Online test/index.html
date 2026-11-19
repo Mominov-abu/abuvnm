@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testify - Online Test Platform</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="logo">
+                <div class="logo-icon">T</div>
+                <span>Testify</span>
+            </div>
+
+            <div class="menu-title">MENU</div>
+
+            <nav>
+                <button class="nav-btn active" data-page="dashboard">
+                    <span>▦</span> Dashboard
+                </button>
+
+                <button class="nav-btn" data-page="tests">
+                    <span>▤</span> Tests
+                </button>
+
+                <button class="nav-btn" data-page="questions">
+                    <span>☷</span> Questions
+                </button>
+
+                <button class="nav-btn" data-page="users">
+                    <span>♙</span> Users
+                </button>
+
+                <button class="nav-btn" data-page="results">
+                    <span>▥</span> Results
+                </button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <button class="nav-btn" data-page="settings">
+                    <span>⚙</span> Settings
+                </button>
+
+                <div class="admin-profile">
+                    <div class="avatar">A</div>
+                    <div>
+                        <strong>Admin</strong>
+                        <small>Administrator</small>
+                    </div>
+                </div>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main">
+
+            <header class="header">
+
+                <button class="menu-toggle" id="menuToggle">☰</button>
+
+                <div>
+                    <h2 id="pageTitle">Dashboard</h2>
+                    <p class="header-subtitle">Online Test Platform</p>
+                </div>
+
+                <div class="header-right">
+                    <div class="header-date" id="currentDate"></div>
+
+                    <div class="avatar">A</div>
+                </div>
+
+            </header>
+
+
+            <!-- DASHBOARD -->
+            <section class="page active" id="dashboard">
+
+                <div class="welcome">
+                    <h2>Welcome back, Admin 👋</h2>
+                    <p>Platform statistikasi va umumiy ma'lumotlar.</p>
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-icon purple">▤</div>
+                        <div class="stat-label">Jami testlar</div>
+                        <h2 id="statTests">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon blue">☷</div>
+                        <div class="stat-label">Jami savollar</div>
+                        <h2 id="statQuestions">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon green">♙</div>
+                        <div class="stat-label">Foydalanuvchilar</div>
+                        <h2 id="statUsers">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon orange">▥</div>
+                        <div class="stat-label">Topshirilgan testlar</div>
+                        <h2 id="statResults">0</h2>
+                    </div>
+
+                </div>
+
+
+                <div class="content-grid">
+
+                    <div class="card">
+
+                        <div class="card-header">
+                            <h3>Testlar</h3>
+
+                            <button class="primary-btn" onclick="showPage('tests')">
+                                Barchasi →
+                            </button>
+                        </div>
+
+                        <div id="dashboardTests"></div>
+
+                    </div>
+
+
+                    <div class="card">
+
+                        <div class="card-header">
+                            <h3>Oxirgi natijalar</h3>
+
+                            <button class="text-btn" onclick="showPage('results')">
+                                Ko'rish
+                            </button>
+                        </div>
+
+                        <div id="dashboardResults"></div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- TESTS -->
+            <section class="page" id="tests">
+
+                <div class="page-toolbar">
+
+                    <div>
+                        <h3>Barcha testlar</h3>
+                        <p>Testlarni yaratish va boshqarish</p>
+                    </div>
+
+                    <button class="primary-btn" onclick="openTestModal()">
+                        + Test yaratish
+                    </button>
+
+                </div>
+
+                <div class="card">
+
+                    <div class="search-box">
+                        <input
+                            type="text"
+                            id="testSearch"
+                            placeholder="Test qidirish..."
+                            oninput="renderTests()"
+                        >
+                    </div>
+
+                    <div id="testsList"></div>
+
+                </div>
+
+            </section>
+
+
+            <!-- QUESTIONS -->
+            <section class="page" id="questions">
+
+                <div class="page-toolbar">
+
+                    <div>
+                        <h3>Savollar banki</h3>
+                        <p>Barcha test savollarini boshqarish</p>
+                    </div>
+
+                    <button class="primary-btn" onclick="openQuestionModal()">
+                        + Savol qo'shish
+                    </button>
+
+                </div>
+
+                <div class="card">
+
+                    <div class="search-box">
+                        <input
+                            type="text"
+                            id="questionSearch"
+                            placeholder="Savol qidirish..."
+                            oninput="renderQuestions()"
+                        >
+                    </div>
+
+                    <div id="questionsList"></div>
+
+                </div>
+
+            </section>
+
+
+            <!-- USERS -->
+            <section class="page" id="users">
+
+                <div class="page-toolbar">
+
+                    <div>
+                        <h3>Foydalanuvchilar</h3>
+                        <p>Platforma foydalanuvchilari</p>
+                    </div>
+
+                    <button class="primary-btn" onclick="openUserModal()">
+                        + User qo'shish
+                    </button>
+
+                </div>
+
+                <div class="card">
+
+                    <div class="search-box">
+                        <input
+                            type="text"
+                            id="userSearch"
+                            placeholder="User qidirish..."
+                            oninput="renderUsers()"
+                        >
+                    </div>
+
+                    <div id="usersList"></div>
+
+                </div>
+
+            </section>
+
+
+            <!-- RESULTS -->
+            <section class="page" id="results">
+
+                <div class="page-toolbar">
+
+                    <div>
+                        <h3>Test natijalari</h3>
+                        <p>Foydalanuvchilar test natijalari</p>
+                    </div>
+
+                </div>
+
+                <div class="card">
+
+                    <div id="resultsList"></div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SETTINGS -->
+            <section class="page" id="settings">
+
+                <div class="card settings-card">
+
+                    <h3>Sozlamalar</h3>
+
+                    <label>Platforma nomi</label>
+
+                    <input type="text" id="platformName" value="Testify">
+
+                    <label>Administrator nomi</label>
+
+                    <input type="text" id="adminName" value="Admin">
+
+                    <button class="primary-btn" onclick="saveSettings()">
+                        Saqlash
+                    </button>
+
+                    <button class="danger-btn" onclick="resetData()">
+                        Barcha ma'lumotlarni o'chirish
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- QUIZ -->
+            <section class="page" id="quiz">
+
+                <div class="quiz-card">
+
+                    <div class="quiz-top">
+
+                        <div>
+                            <h2 id="quizTitle">Test</h2>
+                            <p id="quizSubtitle">Test topshirish</p>
+                        </div>
+
+                        <div class="timer" id="timer">00:00</div>
+
+                    </div>
+
+                    <div class="progress-container">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+
+                    <div class="quiz-info">
+                        <span id="questionNumber">Savol 1</span>
+                        <span id="answeredCount">0 ta javob</span>
+                    </div>
+
+                    <h3 class="question-text" id="questionText"></h3>
+
+                    <div class="options" id="options"></div>
+
+                    <div class="quiz-navigation">
+
+                        <button class="secondary-btn" id="prevQuestion">
+                            ← Oldingi
+                        </button>
+
+                        <button class="primary-btn" id="nextQuestion">
+                            Keyingi →
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- QUIZ RESULT -->
+            <section class="page" id="quizResult">
+
+                <div class="result-card">
+
+                    <div class="result-icon">🏆</div>
+
+                    <h2>Test yakunlandi!</h2>
+
+                    <p id="resultTestName"></p>
+
+                    <div class="score-circle">
+                        <span id="resultPercent">0%</span>
+                    </div>
+
+                    <div class="result-stats">
+
+                        <div>
+                            <strong id="correctAnswers">0</strong>
+                            <span>To'g'ri</span>
+                        </div>
+
+                        <div>
+                            <strong id="wrongAnswers">0</strong>
+                            <span>Noto'g'ri</span>
+                        </div>
+
+                        <div>
+                            <strong id="totalAnswers">0</strong>
+                            <span>Jami</span>
+                        </div>
+
+                    </div>
+
+                    <button class="primary-btn" onclick="showPage('tests')">
+                        Testlarga qaytish
+                    </button>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- TEST MODAL -->
+    <div class="modal" id="testModal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h2>Test yaratish</h2>
+                <button class="close-btn" onclick="closeModal('testModal')">×</button>
+            </div>
+
+            <form id="testForm">
+
+                <input type="hidden" id="testId">
+
+                <label>Test nomi</label>
+                <input type="text" id="testName" required>
+
+                <label>Kategoriya</label>
+                <input type="text" id="testCategory" required>
+
+                <label>Test davomiyligi (daqiqada)</label>
+                <input type="number" id="testDuration" min="1" value="10" required>
+
+                <label>Test haqida</label>
+                <textarea id="testDescription" rows="3"></textarea>
+
+                <button class="primary-btn full-btn" type="submit">
+                    Saqlash
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- QUESTION MODAL -->
+    <div class="modal" id="questionModal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h2>Savol yaratish</h2>
+                <button class="close-btn" onclick="closeModal('questionModal')">×</button>
+            </div>
+
+            <form id="questionForm">
+
+                <input type="hidden" id="questionId">
+
+                <label>Testni tanlang</label>
+                <select id="questionTest" required></select>
+
+                <label>Savol matni</label>
+                <textarea id="questionTextInput" rows="3" required></textarea>
+
+                <label>1-variant</label>
+                <input type="text" id="option0" required>
+
+                <label>2-variant</label>
+                <input type="text" id="option1" required>
+
+                <label>3-variant</label>
+                <input type="text" id="option2" required>
+
+                <label>4-variant</label>
+                <input type="text" id="option3" required>
+
+                <label>To'g'ri javob</label>
+
+                <select id="correctOption" required>
+                    <option value="0">1-variant</option>
+                    <option value="1">2-variant</option>
+                    <option value="2">3-variant</option>
+                    <option value="3">4-variant</option>
+                </select>
+
+                <button class="primary-btn full-btn" type="submit">
+                    Savolni saqlash
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- USER MODAL -->
+    <div class="modal" id="userModal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h2>User yaratish</h2>
+                <button class="close-btn" onclick="closeModal('userModal')">×</button>
+            </div>
+
+            <form id="userForm">
+
+                <label>Ism</label>
+                <input type="text" id="userName" required>
+
+                <label>Email</label>
+                <input type="email" id="userEmail" required>
+
+                <button class="primary-btn full-btn" type="submit">
+                    Saqlash
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <div id="toast"></div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
