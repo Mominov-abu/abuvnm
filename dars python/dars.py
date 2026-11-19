@@ -1315,7 +1315,27 @@
 
 
 
-
+class Robot:
+    def __init__(self, x=0, y=0):
+        self.x = x
+        self.y = y
+    def yur(self, yonalish, qadam=1):
+        if yonalish == "yuqoriga":
+            self.y += qadam
+        elif yonalish == "pastga":
+            self.y -= qadam
+        elif yonalish == "chapga":
+            self.x -= qadam
+        elif yonalish == "o'nga":
+            self.x += qadam
+        else:
+            print(f"Noma'lum yo'nalish: {yonalish}")
+        return self
+    def joylashuv(self):
+        return (self.x, self.y)
+r = Robot()
+r.yur("yuqoriga", 3).yur("o'nga", 4).yur("pastga", 1)
+print("Joriy koordinatalar:", r.joylashuv())
 
 
 
