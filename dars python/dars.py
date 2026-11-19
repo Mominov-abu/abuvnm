@@ -1112,22 +1112,10 @@
 
 # 3. Stringlar (Matnlar)
 
-
-
-
-
-
-
-
-
-
 # 37. String nima?
 
 # Javob: Matnli ma'lumotlar turi. Python'da qo‘shtirnoq yoki birtirnoq ichida yoziladi.
-# ism = "Abu"
-
-
-
+# ism = "Abu".
 # 38. String qanday belgilanadi?
 
 # Javob: ' ' yoki " " yordamida.
