@@ -39,3 +39,35 @@ async function rasmlar() {
 }
 
 rasmlar();
+
+
+
+
+
+
+
+
+
+// async function albomlar() {
+//     const response = await fetch("https://jsonplaceholder.typicode.com/albums");
+//     const albums = await response.json();
+
+//     const fragment = document.createDocumentFragment();
+
+//     albums.forEach(function (album) {
+//         const card = document.createElement("div");
+
+//         const title = document.createElement("h4");
+//         title.textContent = `${album.id}. ${album.title}`;
+
+//         const info = document.createElement("p");
+//         info.textContent = `Foydalanuvchi ID: ${album.userId}`;
+
+//         card.append(title, info);
+//         fragment.append(card);
+//     });
+
+//     document.body.append(fragment);
+// }
+
+// albomlar();
