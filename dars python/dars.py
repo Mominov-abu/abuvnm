@@ -1343,23 +1343,23 @@
 #return self bilan yozing va ularni zanjir korinishida chiqaring
 
 
-class Matn:
-    def __init__(self, matn):
-        self.matn = matn
-    def tozalash(self):
-        self.matn.join(self.matn.split())
-        return self
-    def kichik(self):
-        self.matn = self.matn.lower()
-        return self
-    def teskari(self):
-        self.matn = self.matn[::-1]
-        return self
-    def natija(self):
-        return self.matn
-m = Matn("   OzbeKisTon   BUyuK   DavLAt   ")
-yakun = m.tozalash().kichik().teskari().natija()
-print(yakun)
+# class Matn:
+#     def __init__(self, matn):
+#         self.matn = matn
+#     def tozalash(self):
+#         self.matn.join(self.matn.split())
+#         return self
+#     def kichik(self):
+#         self.matn = self.matn.lower()
+#         return self
+#     def teskari(self):
+#         self.matn = self.matn[::-1]
+#         return self
+#     def natija(self):
+#         return self.matn
+# m = Matn("   OzbeKisTon   BUyuK   DavLAt   ")
+# yakun = m.tozalash().kichik().teskari().natija()
+# print(yakun)
 
 
 
