@@ -1408,10 +1408,17 @@ class Talaba:
         Talaba.soni += 1
         print(f"{Talaba.soni} - obyekt konstruktor bilan yaratildi")
 
+    def __del__(self): #destruktor
+        print("Obyetk o'chirildi")
+
+
 t1 = Talaba("Abu",12)
 # print(t1.ism)
 t2 = Talaba("Ali",200)
 # print(t2.ism)
-t3 = Talaba("Vali",-4)
+t5 = Talaba("Vali",-4)
+t6 = t5
+del t6
+print(t5)
 # print(t3.ism)
 # print(Talaba.soni)
