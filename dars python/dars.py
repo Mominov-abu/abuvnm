@@ -1364,4 +1364,30 @@
 
 
 
+#------------------------- 24-Noyabr mavzu Konsktruktor va dekonstruktor
 
+
+class Abu:
+    def __init__(s,ism,yosh)
+        s.i = ism
+        s.y = yosh
+    def malumot(s):
+        print(f"{s.i} va {s.y}")
+
+
+u1 = Abu("Karimjon",7)
+u2 = Abu("Ozodbek",13)
+u1.malumot()
+u2.malumot()
+
+print(type(u1).__name__)
+print(u1.__dict__)
+print(u2.__dict__)
+
+#isinstance(ob,C)
+
+class Talaba:
+    pass
+u3 = Talaba 
+print(isinstance(u3,Abu))
+print(id(u1))
