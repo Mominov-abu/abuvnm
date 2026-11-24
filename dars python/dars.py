@@ -1368,7 +1368,7 @@
 
 
 class Abu:
-    def __init__(s,ism,yosh)
+    def __init__(s,ism,yosh):
         s.i = ism
         s.y = yosh
     def malumot(s):
