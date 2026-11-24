@@ -1367,27 +1367,51 @@
 #------------------------- 24-Noyabr mavzu Konsktruktor va dekonstruktor
 
 
-class Abu:
-    def __init__(s,ism,yosh):
-        s.i = ism
-        s.y = yosh
-    def malumot(s):
-        print(f"{s.i} va {s.y}")
+# class Abu:
+#     def __init__(s,ism,yosh):
+#         s.i = ism
+#         s.y = yosh
+#     def malumot(s):
+#         print(f"{s.i} va {s.y}")
 
 
-u1 = Abu("Karimjon",7)
-u2 = Abu("Ozodbek",13)
-u1.malumot()
-u2.malumot()
+# u1 = Abu("Karimjon",7)
+# u2 = Abu("Ozodbek",13)
+# u1.malumot()
+# u2.malumot()
 
-print(type(u1).__name__)
-print(u1.__dict__)
-print(u2.__dict__)
+# print(type(u1).__name__)
+# print(u1.__dict__)
+# print(u2.__dict__)
 
-#isinstance(ob,C)
+# #isinstance(ob,C)
+
+# class Talaba:
+#     pass
+# u3 = Talaba 
+# print(isinstance(u3,Abu))
+# print(id(u1))
+
+
+
+#
+
 
 class Talaba:
-    pass
-u3 = Talaba 
-print(isinstance(u3,Abu))
-print(id(u1))
+    soni = 0
+    def __init__(self,ism,yosh):
+        if yosh < 0:
+            print("Yosh manfiy bolmaydi 1 Bilan almashtirildi")
+            yosh = max(yosh,1)
+        self.yosh = yosh
+        self.ism = ism
+        Talaba.soni += 1
+        print(f"{Talaba.soni} - obyekt konstruktor bilan yaratildi")
+
+t1 = Talaba("Abu",12)
+# print(t1.ism)
+t2 = Talaba("Ali",200)
+# print(t2.ism)
+t3 = Talaba("Vali",-4)
+# print(t3.ism)
+# print(Talaba.soni)
