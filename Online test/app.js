@@ -7,8 +7,20 @@ document.addEventListener("DOMContentLoaded", () => {
         badge: "x²",
         level: "O‘rta daraja",
         description: "Mantiqiy fikrlash va hisoblash ko‘nikmalaringizni sinab ko‘ring.",
-        questionCount: 30,
-        durationMinutes: 45
+        questionCount: 10,
+        durationMinutes: 15,
+        questions: [
+          { prompt: "Tenglamani yeching:", expression: "3x + 7 = 22", options: ["x = 3", "x = 5", "x = 7", "x = 9"], correctIndex: 1 },
+          { prompt: "Kvadrat tenglama ildizlarini toping:", expression: "x² − 16 = 0", options: ["x = ±2", "x = ±4", "x = ±8", "x = 16"], correctIndex: 1 },
+          { prompt: "Ifodani soddalashtiring:", expression: "5a + 3b − 2a + 4b", options: ["3a + 7b", "7a + b", "3a − b", "8a + 7b"], correctIndex: 0 },
+          { prompt: "Uchburchakning ichki burchaklari yig‘indisi nechaga teng?", expression: "180°", options: ["90°", "180°", "270°", "360°"], correctIndex: 1 },
+          { prompt: "Qiymatini hisoblang:", expression: "2⁴ + 3²", options: ["13", "25", "17", "22"], correctIndex: 1 },
+          { prompt: "Tenglamani yeching:", expression: "4(x − 2) = 12", options: ["x = 3", "x = 4", "x = 5", "x = 6"], correctIndex: 2 },
+          { prompt: "Kvadratning tomoni 6 sm bo‘lsa, yuzini toping:", expression: "S = a²", options: ["12 sm²", "24 sm²", "36 sm²", "48 sm²"], correctIndex: 2 },
+          { prompt: "200 ning 15% ini toping:", expression: "200 × 0.15", options: ["20", "25", "30", "35"], correctIndex: 2 },
+          { prompt: "Ifodani hisoblang:", expression: "√81 + √25", options: ["12", "13", "14", "16"], correctIndex: 2 },
+          { prompt: "Tenglamani yeching:", expression: "2x + 9 = 21", options: ["x = 4", "x = 5", "x = 6", "x = 7"], correctIndex: 2 }
+        ]
       },
       {
         id: "physics",
@@ -17,8 +29,20 @@ document.addEventListener("DOMContentLoaded", () => {
         badge: "Fiz",
         level: "O‘rta daraja",
         description: "Tabiat qonunlarini qanchalik yaxshi bilishingizni tekshiring.",
-        questionCount: 25,
-        durationMinutes: 40
+        questionCount: 10,
+        durationMinutes: 15,
+        questions: [
+          { prompt: "Kuchning SI tizimidagi birligi qaysi?", expression: "Nyuton (N)", options: ["Joul", "Nyuton", "Vatt", "Paskal"], correctIndex: 1 },
+          { prompt: "Jism 10 m/s tezlik bilan 4 s harakatlandi. Bosib o‘tgan yo‘lni toping:", expression: "S = v · t", options: ["14 m", "25 m", "40 m", "50 m"], correctIndex: 2 },
+          { prompt: "Om qonuni formulasi qaysi?", expression: "I = ?", options: ["U · R", "U / R", "R / U", "U + R"], correctIndex: 1 },
+          { prompt: "Quvvat birligi qaysi?", expression: "P = A / t", options: ["Vatt", "Amper", "Kulon", "Volt"], correctIndex: 0 },
+          { prompt: "Erkin tushish tezlanishi taxminan nechaga teng?", expression: "g ≈ ?", options: ["4.9 m/s²", "9.8 m/s²", "15 m/s²", "20 m/s²"], correctIndex: 1 },
+          { prompt: "Elektr zaryadi birligi qaysi?", expression: "q", options: ["Volt", "Kulon", "Om", "Genri"], correctIndex: 1 },
+          { prompt: "Massasi 5 kg bo‘lgan jismga 15 N kuch ta’sir etsa, tezlanishini toping:", expression: "a = F / m", options: ["2 m/s²", "3 m/s²", "5 m/s²", "10 m/s²"], correctIndex: 1 },
+          { prompt: "Bosim birligi qaysi?", expression: "p = F / S", options: ["Paskal", "Joul", "Nyuton", "Farad"], correctIndex: 0 },
+          { prompt: "Kuchlanish 12 V va qarshilik 4 Ω bo‘lsa, tok kuchini toping:", expression: "I = U / R", options: ["2 A", "3 A", "4 A", "48 A"], correctIndex: 1 },
+          { prompt: "Mexanik ish formulasi qaysi?", expression: "A = ?", options: ["F · s", "F / s", "m · g", "v / t"], correctIndex: 0 }
+        ]
       },
       {
         id: "uzbek",
@@ -27,8 +51,20 @@ document.addEventListener("DOMContentLoaded", () => {
         badge: "Aa",
         level: "Boshlang‘ich",
         description: "Savodxonlik va til qoidalari bo‘yicha bilimingizni mustahkamlang.",
-        questionCount: 30,
-        durationMinutes: 30
+        questionCount: 10,
+        durationMinutes: 15,
+        questions: [
+          { prompt: "Imlo jihatidan to‘g‘ri yozilgan so‘zni toping:", expression: "Qaysi so‘z to‘g‘ri yozilgan?", options: ["muxokama", "muhokama", "muhoqama", "muxoqama"], correctIndex: 1 },
+          { prompt: "«Kitob» so‘zi qaysi so‘z turkumiga kiradi?", expression: "Kitob", options: ["Sifat", "Ot", "Ravish", "Fe’l"], correctIndex: 1 },
+          { prompt: "Imlo jihatidan to‘g‘ri variantni tanlang:", expression: "Qaysi variant to‘g‘ri?", options: ["tashkilotchi", "tashkilodchi", "tashkilatchi", "tashkilotch"], correctIndex: 0 },
+          { prompt: "«Chiroyli» qanday so‘z turkumi?", expression: "Chiroyli", options: ["Ot", "Sifat", "Son", "Olmosh"], correctIndex: 1 },
+          { prompt: "To‘g‘ri yozilgan so‘zni aniqlang:", expression: "Qaysi biri to‘g‘ri?", options: ["tajriba", "tajirba", "tajribaa", "tajribba"], correctIndex: 0 },
+          { prompt: "«Men, sen, u» qaysi so‘z turkumiga kiradi?", expression: "Men, sen, u", options: ["Olmosh", "Bog‘lovchi", "Ko‘makchi", "Undov"], correctIndex: 0 },
+          { prompt: "Imlo qoidasiga ko‘ra to‘g‘ri shaklni toping:", expression: "Qaysi biri to‘g‘ri?", options: ["xatolik", "xatoliq", "xatollik", "xatoliy"], correctIndex: 0 },
+          { prompt: "«Kecha, bugun, ertaga» qanday so‘zlar?", expression: "Kecha, bugun, ertaga", options: ["Payt ravishi", "O‘rin ravishi", "Sifat", "Son"], correctIndex: 0 },
+          { prompt: "To‘g‘ri yozilgan so‘zni belgilang:", expression: "Qaysi so‘z to‘g‘ri?", options: ["munosabat", "munosobat", "munasabat", "munosabatd"], correctIndex: 0 },
+          { prompt: "«O‘qimoq» so‘zi qaysi so‘z turkumi?", expression: "O‘qimoq", options: ["Ot", "Fe’l", "Sifat", "Ravish"], correctIndex: 1 }
+        ]
       },
       {
         id: "english",
@@ -37,8 +73,20 @@ document.addEventListener("DOMContentLoaded", () => {
         badge: "En",
         level: "O‘rta daraja",
         description: "Zamonlar, artikllar va so‘z boyligi bo‘yicha bilimingizni baholang.",
-        questionCount: 30,
-        durationMinutes: 35
+        questionCount: 10,
+        durationMinutes: 15,
+        questions: [
+          { prompt: "Choose the correct verb form:", expression: "She ____ to school every day.", options: ["go", "goes", "going", "gone"], correctIndex: 1 },
+          { prompt: "Choose the correct article:", expression: "I saw ____ interesting book yesterday.", options: ["a", "an", "the", "no article"], correctIndex: 1 },
+          { prompt: "Choose the Past Simple form of 'buy':", expression: "buy → ?", options: ["buyed", "bought", "buys", "buying"], correctIndex: 1 },
+          { prompt: "Choose the correct preposition:", expression: "We have English ____ Monday.", options: ["in", "at", "on", "to"], correctIndex: 2 },
+          { prompt: "Choose the plural form of 'child':", expression: "child → ?", options: ["childs", "childrens", "children", "childes"], correctIndex: 2 },
+          { prompt: "Choose the correct word:", expression: "They ____ playing football now.", options: ["am", "is", "are", "be"], correctIndex: 2 },
+          { prompt: "Choose the opposite of 'fast':", expression: "fast ↔ ?", options: ["quick", "slow", "tall", "clean"], correctIndex: 1 },
+          { prompt: "Choose the correct pronoun:", expression: "This is ____ bag.", options: ["my", "me", "mine", "I"], correctIndex: 0 },
+          { prompt: "Choose the correct comparative form:", expression: "This test is ____ than the last one.", options: ["easy", "easier", "easiest", "more easy"], correctIndex: 1 },
+          { prompt: "Choose the correct question word:", expression: "____ do you live?", options: ["What", "Where", "Who", "Which"], correctIndex: 1 }
+        ]
       }
     ];
   
@@ -46,82 +94,31 @@ document.addEventListener("DOMContentLoaded", () => {
       {
         title: "Matematika · Algebra",
         date: "23.11.2026",
-        correct: 27,
-        total: 30,
+        correct: 9,
+        total: 10,
         percent: 90,
         note: "Chiziqli va kvadrat tenglamalar bo‘yicha yuqori natija."
       },
       {
         title: "Ingliz tili · Grammar",
         date: "21.11.2026",
-        correct: 24,
-        total: 30,
+        correct: 8,
+        total: 10,
         percent: 80,
-        note: "Present Perfect va Conditionals mavzularini takrorlash tavsiya etiladi."
+        note: "Present Simple, artikllar va predloglar yaxshi ishlangan."
       },
       {
         title: "Fizika · Mexanika",
         date: "19.11.2026",
-        correct: 20,
-        total: 25,
+        correct: 8,
+        total: 10,
         percent: 80,
-        note: "Dinamika qonunlari bo‘yicha masalalar yaxshi ishlangan."
+        note: "SI birliklari va harakat formulalari bo‘yicha yaxshi ko‘rsatkich."
       }
     ];
   
-    function buildQuestions(test) {
-      return Array.from({ length: test.questionCount }, (_, idx) => {
-        if (test.id === "math") {
-          if (idx === 0) {
-            return {
-              prompt: "Tenglamani yeching:",
-              expression: "3x + 7 = 22",
-              options: ["x = 3", "x = 5", "x = 7", "x = 9"],
-              correctIndex: 1
-            };
-          }
-          const a = (idx % 5) + 2;
-          const x = (idx % 7) + 2;
-          const b = idx + 4;
-          return {
-            prompt: "Tenglamani yeching:",
-            expression: `${a}x + ${b} = ${a * x + b}`,
-            options: [`x = ${x - 1}`, `x = ${x}`, `x = ${x + 2}`, `x = ${x + 4}`],
-            correctIndex: 1
-          };
-        }
-        if (test.id === "physics") {
-          const v = (idx + 2) * 5;
-          const t = (idx % 4) + 2;
-          const s = v * t;
-          return {
-            prompt: "Masalani yeching:",
-            expression: `Jism ${v} m/s tezlik bilan ${t} s harakatlandi. Yo‘lni toping.`,
-            options: [`${s - 10} m`, `${s} m`, `${s + 15} m`, `${s + 25} m`],
-            correctIndex: 1
-          };
-        }
-        if (test.id === "uzbek") {
-          return {
-            prompt: "Imlo jihatidan to‘g‘ri yozilgan so‘zni toping:",
-            expression: `Savol #${idx + 1}: qaysi variant to‘g‘ri?`,
-            options: ["muxokama", "muhokama", "muhoqama", "muxoqama"],
-            correctIndex: 1
-          };
-        }
-        return {
-          prompt: "Choose the correct option:",
-          expression: `She ____ to Tashkent every week. (#${idx + 1})`,
-          options: ["go", "goes", "going", "gone"],
-          correctIndex: 1
-        };
-      });
-    }
-  
-    // Elementlar
     const dashboardView = document.getElementById("dashboardView");
     const examView = document.getElementById("examView");
-  
     const cardsGrid = document.getElementById("testCardsGrid");
     const filterBar = document.getElementById("subjectFilters");
     const searchInput = document.getElementById("testSearch");
@@ -133,7 +130,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const modalBody = document.getElementById("modalBody");
     const closeModalBtn = document.getElementById("closeModalBtn");
   
-    // Holat
     let activeSubject = "all";
     let searchQuery = "";
     let showAllResults = false;
@@ -157,7 +153,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (e.target === modal) closeModal();
     });
   
-    function showDashboard() {
+    function showDashboard(scrollTargetId = null) {
       clearInterval(timerId);
       examState = null;
       document.body.classList.remove("is-exam-mode");
@@ -166,13 +162,25 @@ document.addEventListener("DOMContentLoaded", () => {
       renderStats();
       renderTestCards();
       renderResults();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+  
+      if (scrollTargetId) {
+        const target = document.getElementById(scrollTargetId);
+        if (target) target.scrollIntoView({ behavior: "smooth" });
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+  
+    function setActiveNav(linkId) {
+      document.querySelectorAll(".nav__link").forEach((el) => el.classList.remove("is-active"));
+      const activeEl = document.getElementById(linkId);
+      if (activeEl) activeEl.classList.add("is-active");
     }
   
     function renderStats() {
       const all = [...storedResults, ...INITIAL_RESULTS];
       const count = 12 + storedResults.length;
-      const avg = Math.round(all.reduce((acc, r) => acc + r.percent, 0) / all.length);
+      const avg = Math.round(all.reduce((sum, r) => sum + r.percent, 0) / all.length);
       const weeklyDone = Math.min(5, 3 + storedResults.length);
       const weeklyPct = Math.round((weeklyDone / 5) * 100);
       const left = Math.max(0, 5 - weeklyDone);
@@ -191,7 +199,11 @@ document.addEventListener("DOMContentLoaded", () => {
       const q = searchQuery.trim().toLowerCase();
       const list = TESTS.filter((t) => {
         const okSub = activeSubject === "all" || t.subject === activeSubject;
-        const okQ = !q || t.subject.toLowerCase().includes(q) || t.topic.toLowerCase().includes(q);
+        const okQ =
+          !q ||
+          t.subject.toLowerCase().includes(q) ||
+          t.topic.toLowerCase().includes(q) ||
+          t.description.toLowerCase().includes(q);
         return okSub && okQ;
       });
   
@@ -237,10 +249,9 @@ document.addEventListener("DOMContentLoaded", () => {
       toggleAllBtn.textContent = showAllResults ? "Qisqartirish ↑" : "Barcha natijalar →";
     }
   
-    // Imtihon logikasi
     function startExam(testId) {
       const test = TESTS.find((t) => t.id === testId) || TESTS[0];
-      const questions = buildQuestions(test);
+      const questions = test.questions;
   
       examState = {
         test,
@@ -399,7 +410,8 @@ document.addEventListener("DOMContentLoaded", () => {
   
       document.getElementById("modalBackDashBtn").addEventListener("click", () => {
         closeModal();
-        showDashboard();
+        showDashboard("results");
+        setActiveNav("navResultsLink");
       });
     }
   
@@ -484,31 +496,60 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   
     document.getElementById("finishExamBtn").addEventListener("click", () => finishExam(false));
-    document.getElementById("exitExamBtn").addEventListener("click", showDashboard);
+    document.getElementById("exitExamBtn").addEventListener("click", () => showDashboard());
     document.getElementById("breadcrumbBackLink").addEventListener("click", (e) => {
       e.preventDefault();
-      showDashboard();
+      showDashboard("tests");
     });
-    document.getElementById("goDashboardTopBtn").addEventListener("click", showDashboard);
+    document.getElementById("goDashboardTopBtn").addEventListener("click", () => showDashboard());
     document.getElementById("brandHomeLink").addEventListener("click", (e) => {
       e.preventDefault();
       showDashboard();
+      setActiveNav("navTestsLink");
+    });
+  
+    document.getElementById("navTestsLink").addEventListener("click", (e) => {
+      e.preventDefault();
+      setActiveNav("navTestsLink");
+      showDashboard("tests");
+    });
+  
+    document.getElementById("navResultsLink").addEventListener("click", (e) => {
+      e.preventDefault();
+      setActiveNav("navResultsLink");
+      showDashboard("results");
     });
   
     document.getElementById("openGuideBtn").addEventListener("click", (e) => {
       e.preventDefault();
       openModal(
         "Yo‘riqnoma",
-        "<p>Fan kartasidagi <strong>Testni boshlash →</strong> tugmasini bosing, variantlarni belgilang va oxirida <strong>Testni yakunlash</strong> tugmasini tanlang.</p>"
+        `
+          <p><strong>1. Fan tanlash:</strong> Kerakli fan kartasidagi <em>Testni boshlash →</em> tugmasini bosing.</p>
+          <p><strong>2. Javob va belgilash:</strong> A/B/C/D variantni tanlang, shubhali savolni sariq rangda belgilang.</p>
+          <p><strong>3. Yakunlash:</strong> <em>Testni yakunlash</em> bosilgach, natija jadvalga qo‘shiladi.</p>
+        `
       );
     });
   
     const showHelp = (e) => {
       e.preventDefault();
-      openModal("Yordam markazi", "<p>Savol yoki texnik muammo bo‘lsa, testni qayta boshlashingiz yoki natijalarni tekshirishingiz mumkin.</p>");
+      openModal(
+        "Yordam markazi",
+        "<p>Savollarni yechishda muammo bo‘lsa, savol raqamlari orqali istalgan savolga o‘tib qayta tekshirishingiz mumkin.</p>"
+      );
     };
+  
     document.getElementById("openHelpBtn").addEventListener("click", showHelp);
     document.getElementById("footerHelpLink").addEventListener("click", showHelp);
+    document.getElementById("footerTermsLink").addEventListener("click", (e) => {
+      e.preventDefault();
+      openModal("Foydalanish shartlari", "<p>Platformadagi testlar o‘quv va o‘zini tekshirish maqsadida taqdim etiladi.</p>");
+    });
+    document.getElementById("footerPrivacyLink").addEventListener("click", (e) => {
+      e.preventDefault();
+      openModal("Maxfiylik siyosati", "<p>Test natijalaringiz brauzeringizning mahalliy xotirasida (localStorage) saqlanadi.</p>");
+    });
   
     renderStats();
     renderTestCards();

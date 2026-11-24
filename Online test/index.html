@@ -20,8 +20,8 @@
       </div>
 
       <nav class="nav dashboard-only" aria-label="Asosiy menyu">
-        <a href="#tests" class="nav__link is-active" data-nav="tests">Testlar</a>
-        <a href="#results" class="nav__link" data-nav="results">Natijalarim</a>
+        <a href="#tests" class="nav__link is-active" id="navTestsLink">Testlar</a>
+        <a href="#results" class="nav__link" id="navResultsLink">Natijalarim</a>
         <a href="#guide" class="nav__link" id="openGuideBtn">Yo‘riqnoma</a>
       </nav>
 
@@ -37,7 +37,7 @@
     </div>
   </header>
 
-  <!-- 1-KO'RINISH: SHAXSIY KABINET -->
+  <!-- SHAXSIY KABINET -->
   <main class="container main-content" id="dashboardView">
     <section class="hero-grid">
       <div class="hero-card">
@@ -130,7 +130,7 @@
     </section>
   </main>
 
-  <!-- 2-KO'RINISH: IMTIHON (KOMPYUTER VA MOBIL) -->
+  <!-- IMTIHON (KOMPYUTER VA MOBIL) -->
   <main class="container exam-main" id="examView" hidden>
     <section class="exam-header">
       <div>
@@ -140,35 +140,34 @@
           <span id="breadcrumbSubject">Matematika</span>
         </nav>
         <h1 class="exam-title" id="examSubjectTitle">Matematika</h1>
-        <p class="exam-subtitle" id="examSubtitle">Algebra va geometriya · 30 ta savol · 45 daqiqa</p>
+        <p class="exam-subtitle" id="examSubtitle">Algebra va geometriya · 10 ta savol · 15 daqiqa</p>
       </div>
 
       <div class="exam-progress-box desktop-only">
         <div class="exam-progress-box__top">
           <span>Sizning natijangiz sari</span>
-          <strong id="desktopAnsweredRatio">0 / 30 ta javob</strong>
+          <strong id="desktopAnsweredRatio">0 / 10 ta javob</strong>
         </div>
         <div class="progress-bar progress-bar--light">
           <div class="progress-bar__fill" id="desktopProgressFill" style="width: 0%;"></div>
         </div>
-        <small id="desktopRemainingText">30 ta savol qoldi</small>
+        <small id="desktopRemainingText">10 ta savol qoldi</small>
       </div>
     </section>
 
-    <!-- Mobil taymer -->
     <section class="timer-card timer-card--mobile mobile-only">
       <div>
         <span class="timer-card__label">QOLGAN VAQT</span>
-        <span class="timer-card__sub" id="mobileDurationSub">45 daqiqadan</span>
+        <span class="timer-card__sub" id="mobileDurationSub">15 daqiqadan</span>
       </div>
-      <div class="timer-card__clock" id="mobileTimerDisplay">45:00</div>
+      <div class="timer-card__clock" id="mobileTimerDisplay">15:00</div>
     </section>
 
     <div class="exam-layout">
       <div class="exam-left">
         <article class="question-card">
           <div class="question-card__top">
-            <span class="question-pill" id="questionCounterPill">1 / 30-savol</span>
+            <span class="question-pill" id="questionCounterPill">1 / 10-savol</span>
             <span class="mobile-only save-mini-text">Bitta javob</span>
             <button type="button" class="flag-btn desktop-only" id="desktopFlagBtn">
               Keyin ko‘rish uchun belgilash
@@ -190,7 +189,7 @@
 
           <div class="question-card__footer">
             <button type="button" class="btn btn--outline" id="prevQuestionBtn">← Oldingi savol</button>
-            <span class="save-indicator desktop-only" id="saveIndicator">Javob saqlandi</span>
+            <span class="save-indicator desktop-only" id="saveIndicator">Javob tanlanmagan</span>
             <button type="button" class="btn btn--primary" id="nextQuestionBtn">Keyingi savol →</button>
           </div>
         </article>
@@ -204,8 +203,8 @@
         <div class="timer-card desktop-only">
           <span class="timer-card__label">QOLGAN VAQT</span>
           <div class="timer-card__row">
-            <div class="timer-card__clock" id="desktopTimerDisplay">45:00</div>
-            <span class="timer-card__sub" id="desktopDurationSub">45 daqiqadan</span>
+            <div class="timer-card__clock" id="desktopTimerDisplay">15:00</div>
+            <span class="timer-card__sub" id="desktopDurationSub">15 daqiqadan</span>
           </div>
         </div>
 
@@ -215,7 +214,7 @@
               <h3>Savollar</h3>
               <p>Savol raqamini tanlab o‘tishingiz mumkin.</p>
             </div>
-            <span class="mobile-only nav-ratio-badge" id="mobileAnsweredRatio">0 / 30 ta javob</span>
+            <span class="mobile-only nav-ratio-badge" id="mobileAnsweredRatio">0 / 10 ta javob</span>
           </div>
 
           <div class="question-grid" id="questionGrid"></div>
@@ -223,7 +222,7 @@
           <div class="navigator-legend">
             <div class="legend-row">
               <span class="legend-answered" id="answeredCountLabel">0 ta javob berilgan</span>
-              <span class="legend-unanswered" id="unansweredCountLabel">30 ta javobsiz</span>
+              <span class="legend-unanswered" id="unansweredCountLabel">10 ta javobsiz</span>
             </div>
             <div class="legend-flagged" id="flaggedCountLabel">0 ta keyin ko‘rish uchun belgilangan</div>
           </div>
@@ -258,6 +257,7 @@
     </div>
   </div>
 
-  <script src="js/script.js"></script>
+  <!-- TO'G'RI YO'L: app.js shu papkada -->
+  <script src="app.js"></script>
 </body>
 </html>
