@@ -1397,28 +1397,25 @@
 #
 
 
-class Talaba:
-    soni = 0
-    def __init__(self,ism,yosh):
-        if yosh < 0:
-            print("Yosh manfiy bolmaydi 1 Bilan almashtirildi")
-            yosh = max(yosh,1)
-        self.yosh = yosh
-        self.ism = ism
-        Talaba.soni += 1
-        print(f"{Talaba.soni} - obyekt konstruktor bilan yaratildi")
+# class Talaba:
+#     soni = 0
+#     def __init__(self,ism,yosh):
+#         if yosh < 0:
+#             print("Yosh manfiy bolmaydi 1 Bilan almashtirildi")
+#             yosh = max(yosh,1)
+#         self.yosh = yosh
+#         self.ism = ism
+#         Talaba.soni += 1 #nechta obyekt borligi xaqida ma'lumot beradi
+#         print(f"{Talaba.soni} - obyekt konstruktor bilan yaratildi")
 
-    def __del__(self): #destruktor
-        print("Obyetk o'chirildi")
+#     def __del__(self): #destruktor
+#         Talaba.soni -= 1 #nechta obyekt borligi xaqida ma'lumot beradi
 
-
-t1 = Talaba("Abu",12)
-# print(t1.ism)
-t2 = Talaba("Ali",200)
-# print(t2.ism)
-t5 = Talaba("Vali",-4)
-t6 = t5
-del t6
-print(t5)
-# print(t3.ism)
+# t1 = Talaba("Abu",12)
+# # print(t1.ism)
+# t2 = Talaba("Ali",200)
+# # print(t2.ism)
+# t5 = Talaba("Vali",-4)
 # print(Talaba.soni)
+# # print(t3.ism)
+# # print(Talaba.soni)
