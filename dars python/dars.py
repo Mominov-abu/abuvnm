@@ -1419,3 +1419,86 @@
 # print(Talaba.soni)
 # # print(t3.ism)
 # # print(Talaba.soni)
+
+
+
+
+#6 Yosh classi konstruktoda yosh 0 dan 120 gacha bo'lmasa, 0 qiymati berilsin  va ogohlantirilsin 
+
+# class Yosh:
+#     def __init__(self, yosh):
+#         if 0 <= yosh <= 120:
+#             self.yosh = yosh
+#         else:
+#             self.yosh = 0
+#             print("Ogohlantirish: yosh 0 dan 120 gacha bolishi kerak 0 qiymat berildi.")
+# y1 = Yosh(25)
+# y2 = Yosh(150)
+# print(y1.yosh, y2.yosh)
+
+
+#8 Parol classi konstruktorda parol uzunligi 8 dan kam bo'lsa, ishonchli atributi False bo'lsin 
+
+# class Parol:
+#     def __init__(self, qiymat):
+#         self.qiymat = qiymat
+#         self.ishonchli = len(qiymat) >= 8
+# p1 = Parol("12345")
+# p2 = Parol("XavfsizParol2026")
+# print("p1 ishonchlimi:", p1.ishonchli)  #fols
+# print("p2 ishonchlimi:", p2.ishonchli) #tru
+
+
+#9 Kasr classi konstruktorda maxraj 0 bolsa xabar chiqarib, maxrajni 1 ga tenglashtirsin
+
+# class Kasr:
+#     def __init__(self,surat,maxraj):
+#         self.surat = surat
+#         if maxraj == 0:
+#             print("Maxraj 0 bolishi mumkin emas, 1 ga tenglashtirildi.")
+#             self.maxraj = 1
+#         else:
+#             self.maxraj = maxraj
+# k1 = Kasr(3, 4)
+# k2 = Kasr(5, 0)
+# print(f"{k1.surat}/{k1.maxraj}") 
+# print(f"{k2.surat}/{k2.maxraj}") 
+
+#11 Xona classiga destruktor yozing: obyekt ochirilganda "Xona boshatildi" degan yozuv chiqsin. del yordamida tekshiring 
+
+# class Xona:
+#     def __init__(self, nomi):
+#         self.nomi = nomi
+#         print(f"{self.nomi} ochildi.")
+
+#     def __del__(self):
+#         print("Xona bo'shatildi")
+# x = Xona("101-xona")
+# del x 
+
+
+
+#----------------------------------- TASHQI ROYHAT KIRGIZISH ---------------------------------------
+
+
+# class Noto_gri:
+#     def __init__(self, baholar[]): #XATO
+#         self.baholar =  baholar
+# a = Noto_gri()
+# b = Noto_gri()
+# a.baholar.append(5)
+# print(b.baholar)
+
+
+# class No_gri:
+#     def __init__(self, baholar): #TO'G'RI
+#         if baholar is None:
+#            baholar = []
+#         self.baholar = baholar
+# a = No_gri()
+# b = No_gri()
+# a.baholar.append(5)
+# print(b.baholar)
+
+
+# UYGA VAZIFA  KAMIDA  5 TA MISOL 
