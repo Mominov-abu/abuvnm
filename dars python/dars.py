@@ -1502,3 +1502,111 @@
 
 
 # UYGA VAZIFA  KAMIDA  5 TA MISOL 
+
+# 1. Obyektning hayot sikli (yaratiladi -> ishlatiladi -> o'chiriladi)
+# class Kitob:
+#     def __init__(self, nomi):
+#         self.nomi = nomi
+#         print("Kitob yaratildi:", self.nomi)
+#     def oqi(self):
+#         print("Kitob o'qilyapti:", self.nomi)
+#     def __del__(self):
+#         print("Kitob o'chirildi:", self.nomi)
+# k = Kitob("Python")
+# k.oqi()
+# del k
+
+
+# # 2 va 3. Konstruktor (__init__) qachon va qanday ishlaydi?
+# # Avval __new__ bo'sh obyekt ochadi keyin __init__ unga malumot soladi
+# class Oquvchi:
+#     def __new__(cls, ism):
+#         print("1. Bo'sh obyekt ochildi")
+#         return super().__new__(cls)
+#     def __init__(self, ism):
+#         print("2. Ism yozildi")
+#         self.ism = ism
+
+# o = Oquvchi("Ali")
+# print("3. Tayyor:", o.ism)
+
+
+
+# # 5. Parametrsiz, parametrli va standart qiymatli konstruktor
+# class Bir:
+#     def __init__(self):
+#         self.x = 10 
+# class Ikki:
+#     def __init__(self, x):
+#         self.x = x   
+# class Uch:
+#     def __init__(self, x=5):
+#         self.x = x  
+# print("5.", Bir().x, Ikki(20).x, Uch().x, Uch(30).x)
+
+
+# # 7. Konstruktorda qiymatni tekshirish nima uchun kerak?
+# # Notog'ri ma'lumot bilan obyekt ochilmasligi uchun
+# class YoshTekshir:
+#     def __init__(self, yosh):
+#         if yosh < 0:
+#             print("7. Yosh manfiy bolmaydi, 0 qilindi")
+#             self.yosh = 0
+#         else:
+#             self.yosh = yosh
+# y = YoshTekshir(-5)
+# print("7. Natija:", y.yosh)
+
+
+# # 8. Nima uchun baholar=[] yozish xato?
+# # Chunki hamma obyekt bitta umumiy ro'yxatni ishlatib qo'yadi
+# class XatoSinf:
+#     def __init__(self, baholar=[]):
+#         self.baholar = baholar
+# class TogriSinf:
+#     def __init__(self, baholar=None):
+#         if baholar is None:
+#             self.baholar = []
+#         else:
+#             self.baholar = baholar
+# x1 = XatoSinf()
+# x2 = XatoSinf()
+# x1.baholar.append(5)
+# print("Xato usulda x2 ham ozgardi:", x2.baholar)
+# t1 = TogriSinf()
+# t2 = TogriSinf()
+# t1.baholar.append(5)
+# print("Tog'ri usulda t2 ozgarmadi:", t2.baholar)
+
+
+# # 9 va 10. Destruktor (__del__) va del nomni o'chiradimi yoki obyektni?
+# # del avval nomni o'chiradi. Boshqa nom qolmasa, obyekt o'chadi
+# class Fayl:
+#     def __init__(self, nomi):
+#         self.nomi = nomi
+
+#     def __del__(self):
+#         print("Fayl o'chirildi:", self.nomi)
+# f1 = Fayl("rasm.png")
+# f2 = f1  
+# del f1 
+# print("f1 o'chdi, f2 hali bor:", f2.nomi)
+# del f2 
+
+
+# # 12. Nechta obyekt borligini sanash
+# class Odam:
+#     soni = 0
+
+#     def __init__(self, ism):
+#         self.ism = ism
+#         Odam.soni += 1
+
+#     def __del__(self):
+#         Odam.soni -= 1
+
+# a1 = Odam("Vali")
+# a2 = Odam("Sardor")
+# print("12. Hozir bor:", Odam.soni)
+# del a1
+# print("12. Biri o'chgandan keyin:", Odam.soni)
