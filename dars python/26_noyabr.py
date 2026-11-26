@@ -7,7 +7,8 @@
 #Misol: "qwerty" → zaif, "Idu2026!" → kuchli.
 
 class Parol:
-    def __init__(self, matn):
+    def __init__(self, login, matn):
+        self.login = login
         self.matn = matn
     def uzunlik_yetarli(self):
         return len(self.matn) >= 8
@@ -16,4 +17,18 @@ class Parol:
     def raqam_bor(self):
         return any(h.isdigit() for h in self.matn)
     def daraja(self):
-    def 
+        ball = sum([
+            self.uzunlik_yetarli(),
+            self.katta_harf_bor(),
+            self.raqam_bor(),
+        ])
+        if ball == 3:
+            return "Parol kuchli malades"
+        elif ball == 2:
+            return "Paro'l o'rtacha chidasa bo'ladi"
+        return "Bu parol juda zaif"
+if __name__ == "__main__":
+    login = input("Loginni kiriting: ")
+    parol = input("Parolni kiriting: ")
+    p = Parol(login, parol)
+    print(login + ", natija:", p.daraja())  
