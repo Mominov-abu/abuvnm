@@ -18,15 +18,15 @@ class Parol:
         return any(h.isdigit() for h in self.matn)
     def daraja(self):
         ball = sum([
-            self.uzunlik_yetarli(),
-            self.katta_harf_bor(),
-            self.raqam_bor(),
+            self.uzunlik_yetarli,
+            self.katta_harf_bor,
+            self.raqam_bor,
         ])
-        if ball == 3:
+    if ball == 3:
             return "Parol kuchli malades"
-        elif ball == 2:
+    elif ball == 2:
             return "Paro'l o'rtacha chidasa bo'ladi"
-        return "Bu parol juda zaif"
+    return "Bu parol juda zaif"
 if __name__ == "__main__":
     login = input("Loginni kiriting: ")
     parol = input("Parolni kiriting: ")
