@@ -53,15 +53,20 @@ class Hisob:
             return "Hisob bloklangan"
         if parol == self.parol:
             self.xato_urinishlar = 0
-            return "Xush kelibsiz"
+            return "Xush kelibsiz qaqatoyim "
         self.xato_urinishlar += 1
         if self.xato_urinishlar >= 3:
             self.bloklangan = True
-            return "Hisob bloklandi"
-        return "Parol noto'g'ri"
+            return "Hisob bloklandi udachi sizga"
+        return "Parol noto'g'ri uko "
 if __name__ == "__main__":
-    h = Hisob("abdurahmon", "Parol123")
-    print(h.kirish("a"))   
-    print(h.kirish("b"))      
-    print(h.kirish("c"))       
-    print(h.kirish("Sir123"))   
+    login = input("Yangi hisob logini: ")
+    parol = input("Yangi hisob paroli: ")
+    h = Hisob(login, parol)
+    print("Hisob yaratildi. Endi kirib ko'ring.")
+    while True:
+        urinish = input("Parolni kiriting: ")
+        natija = h.kirish(urinish)
+        print(natija)
+        if natija == "Xush kelibsiz" or h.bloklangan:
+            break  
