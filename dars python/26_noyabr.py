@@ -98,3 +98,66 @@
 # print(f.tekshir("10.0.0.5", 443))
 # print(f.tekshir("8.8.8.8", 22))
 # print(f.tekshir("8.8.8.8", 443))
+
+
+
+
+
+
+
+
+ # -------------------------- 1-dekabr Klass xususiyati va obyekt xususiyatlari
+# class xususiyatlari va obyekt xususiyatlari
+
+
+
+
+
+
+class Talaba:
+    universitet = "IDU"            # class xususiyati
+    talabalar_soni = 0             # class xususiyati
+ 
+    def __init__(self, ism):
+        self.ism = ism             # obyekt xususiyati
+        Talaba.talabalar_soni += 1
+
+t = Talaba("Gulnora")               
+setattr(t, "kurs", 3)
+print(t.__dict__) # lug'at
+print(getattr(t,"kurs"))            # 3
+print(hasattr(t, "telefon"))      # False
+print(getattr(t, "telefon", "yo'q"))   # yo'q
+delattr(t, "kurs") # del t.kurs
+print(vars(t))                    # {'ism': 'Gulnora'}
+
+
+#Oxshashlari 
+
+a = Talaba("Abu")
+print(vars(a))
+print(a.__dict__)
+setattr(a, "yosh",18)
+print(vars(a))
+print(getattr(a, "ism"))
+print(getattr(a,"kurs","O'qimaydi!"))
+print(vars(a))
+print(hasattr(a,"guruh"))
+delattr(a,"yosh")
+print(a.__dict__)
+
+
+
+
+
+
+
+# a = Talaba("Ali")
+# b = Talaba("Vali")
+# a.universitet = "NUU"
+# c = Talaba("Sanjar")
+# print(a.universitet, b.universitet, c.universitet) 
+# print(Talaba.talabalar_soni)          # 2
+
+# print(a.__dict__,b.__dict__)
+# print(Talaba.__dict__)
