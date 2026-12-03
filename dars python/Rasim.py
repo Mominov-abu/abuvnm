@@ -31,4 +31,4 @@ def rasmni_ikkilik_art_qil(rasm_yoli, kenglik=100, chiqish_fayli="natija.txt"):
         f.write(natija_matn)
 
 
-rasmni_ikkilik_art_qil("photo_2026-12-03_17-54-46.jpg", kenglik=110)
+rasmni_ikkilik_art_qil("Rasim.jpg", kenglik=110)
