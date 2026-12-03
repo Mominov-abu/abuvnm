@@ -2,7 +2,14 @@ from pathlib import Path
 from PIL import Image
 
 
-def rasmni_ikkilik_art_qil(rasm_yoli, kenglik=110, chiqish_fayli="natija.txt"):
+def rasmni_ikkilik_art_qil(
+    rasm_yoli,
+    kenglik=140,
+    chegara=95,
+    qorongu_belgi=" ",
+    yorqin_belgi="1",
+    chiqish_fayli="natija.txt",
+):
     img = Image.open(rasm_yoli).convert("L")
 
     w, h = img.size
@@ -12,17 +19,15 @@ def rasmni_ikkilik_art_qil(rasm_yoli, kenglik=110, chiqish_fayli="natija.txt"):
     img = img.resize((kenglik, balandlik))
     piksellar = list(img.getdata())
 
-    chegara = 110
     qatorlar = []
-
     for y in range(balandlik):
         qator = ""
         for x in range(kenglik):
             yorqinlik = piksellar[y * kenglik + x]
             if yorqinlik > chegara:
-                qator += "1"
+                qator += yorqin_belgi
             else:
-                qator += "0"
+                qator += qorongu_belgi
         qatorlar.append(qator)
 
     natija_matn = "\n".join(qatorlar)
@@ -33,5 +38,13 @@ def rasmni_ikkilik_art_qil(rasm_yoli, kenglik=110, chiqish_fayli="natija.txt"):
         f.write(natija_matn)
 
 
-rasm_yoli = Path(__file__).parent / "Rasim.jpg"
-rasmni_ikkilik_art_qil(rasm_yoli, kenglik=110)
+if __name__ == "__main__":
+    rasm_yoli = Path(__file__).parent / "Rasim.jpg"
+    rasmni_ikkilik_art_qil(
+        rasm_yoli=rasm_yoli,
+        kenglik=140,
+        chegara=95,
+        qorongu_belgi=" ",
+        yorqin_belgi="1",
+        chiqish_fayli="natija.txt",
+    )
