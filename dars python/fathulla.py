@@ -104,3 +104,70 @@ l = Lift()
 l.yuqoriga()
 l.yuqoriga()
 l.pastga()
+
+
+
+# 12
+class Jurnal:
+ def __init__(self):
+  self.__baholar = [5, 4, 3, 5]
+def baholar(self):
+    return self.__baholar.copy()
+j = Jurnal()
+royxat = j.baholar()
+print("Asl baholar:", royxat)
+royxat.append(2)
+royxat.remove(4)
+print("O'zgartirilgan:", royxat)
+print("Haqiqiy baholar:", j.baholar())
+
+
+
+
+
+# 13
+class Kutubxona:
+ def __init__(self):
+  self.__kitoblar = []
+def qosh(self, kitob):
+    self.__kitoblar.append(kitob)
+    print("Kitob qo'shildi")
+def ochir(self, kitob):
+    if kitob in self.__kitoblar:
+        self.__kitoblar.remove(kitob)
+        print("Kitob o'chirildi")
+    else:
+        print("Kitob topilmadi")
+def soni(self):
+    print("Kitoblar soni:", len(self.__kitoblar))
+k = Kutubxona()
+k.qosh("Python")
+k.qosh("Java")
+k.qosh("HTML")
+k.soni()
+k.ochir("Java")
+k.soni()
+
+
+
+
+
+
+
+
+# 11
+class Pasport:
+ def __init__(self, seriya, raqam, manzil):
+  self.__seriya = seriya
+  self.__raqam = raqam
+  self.__manzil = manzil
+def malumot(self):
+    print("Seriya:", self.__seriya)
+    print("Raqam:", self.__raqam)
+    print("Manzil:", self.__manzil)
+def manzil_ozgartir(self, yangi):
+    self.__manzil = yangi
+p = Pasport("AA", "1234567", "Toshkent")
+p.malumot()
+p.manzil_ozgartir("Samarqand")
+p.malumot()
