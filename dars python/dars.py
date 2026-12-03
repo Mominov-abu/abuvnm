@@ -1746,3 +1746,68 @@
 #Parol classiga kuchli_mi(parol) statik metodini yozing va konstruktorda undan foydalaning
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#------------------------------------ 3 - Dekabr -----------------------------
+
+
+
+# class Daromat:
+#     def __init__(self, ism, maosh):
+#         self.ism = ism  # public
+#         self._maosh = maosh
+
+#     def _soliq(self):  # protected
+#         return self._maosh * 0.12
+
+#     def qolga_tegadi(self):  # public metod
+#         return self._maosh - self._soliq()
+
+
+# x = Daromat("Abu", 10000000)
+# print(x._soliq())
+# print(x.qolga_tegadi())
+# print(x._maosh)
+# x._maosh = 2000
+# print(x._maosh)
+
+
+# class Foydalanuvchi:
+#     def __init__(self, login, parol):
+#         self.login = login
+#         self.__parol = parol
+# u = Foydalanuvchi("Abu","qwerty123")
+# print(vars(u))
+# print(hasattr(u , "_Foydalanuvchi__paroli"))
+# u._Foydalanuvchi__paroli = "HELLO"
+# print(u.__dict__)
+# #ClassNomi__private
+
+
+
+
+class Hayvon:
+    def __init__(self, nom ):
+        self._nom = nom 
+
+class It(Hayvon):
+    def ovoz(self):
+        return f"{self._nom}: Vov!"
+print(It("Ali").ovoz())
+
+
+
+
+
