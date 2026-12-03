@@ -1,33 +1,36 @@
 from pathlib import Path
-from PIL import Image
+from PIL import Image, ImageOps
 
 
-def rasmni_ikkilik_art_qil(
+def rasmni_mayin_art_qil(
     rasm_yoli,
-    kenglik=140,
-    chegara=95,
-    qorongu_belgi=" ",
-    yorqin_belgi="1",
+    kenglik=180,
     chiqish_fayli="natija.txt",
 ):
+    # Qorong'udan yorug'gacha 10 bosqichli soyalar
+    belgilar = " .:-=+*#%@"
+
     img = Image.open(rasm_yoli).convert("L")
+    # Kontrastni avtomatik yaxshilash (soya va yorug'likni aniqroq ajratadi)
+    img = ImageOps.autocontrast(img, cutoff=2)
 
     w, h = img.size
     nisbat = h / w
     balandlik = int(kenglik * nisbat * 0.5)
 
-    img = img.resize((kenglik, balandlik))
+    # Silliq kichraytirish uchun LANCZOS filtridan foydalanamiz
+    img = img.resize((kenglik, balandlik), Image.Resampling.LANCZOS)
     piksellar = list(img.getdata())
 
     qatorlar = []
+    bosqich = len(belgilar) - 1
+
     for y in range(balandlik):
         qator = ""
         for x in range(kenglik):
             yorqinlik = piksellar[y * kenglik + x]
-            if yorqinlik > chegara:
-                qator += yorqin_belgi
-            else:
-                qator += qorongu_belgi
+            indeks = int((yorqinlik / 255) * bosqich)
+            qator += belgilar[indeks]
         qatorlar.append(qator)
 
     natija_matn = "\n".join(qatorlar)
@@ -40,11 +43,8 @@ def rasmni_ikkilik_art_qil(
 
 if __name__ == "__main__":
     rasm_yoli = Path(__file__).parent / "Rasim.jpg"
-    rasmni_ikkilik_art_qil(
+    rasmni_mayin_art_qil(
         rasm_yoli=rasm_yoli,
-        kenglik=140,
-        chegara=95,
-        qorongu_belgi=" ",
-        yorqin_belgi="1",
+        kenglik=180,
         chiqish_fayli="natija.txt",
     )
