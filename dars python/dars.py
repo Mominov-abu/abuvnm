@@ -1798,16 +1798,120 @@
 
 
 
+# class Hayvon:
+#     def __init__(self, nom ):
+#         self._nom = nom 
+
+# class It(Hayvon):
+#     def ovoz(self):
+#         return f"{self._nom}: Vov!"
+# print(It("Ali").ovoz())
+
+
+
+#1
+class Kitob:
+    def __init__(self, nomi, muallif, inventar_raqam):
+        self.nomi = nomi 
+        self.muallif = muallif  
+        self._inventar_raqam = inventar_raqam  
+    def malumot(self):
+        print(f"Kitob: {self.nomi}, Muallif: {self.muallif}, Inventar: {self._inventar_raqam}")
+k = Kitob("Maktab seryali", "Abdurahmon aka", "XM-001")
+k.malumot()
+
+#2
+
+class Mahsulot:
+    def __init__(self, nomi, narx):
+        self.nomi = nomi
+        self._narx = narx  
+    def _qqs(self): 
+        return self._narx * 0.12
+    def toliq_narx(self): 
+        return self._narx + self._qqs()
+m = Mahsulot("Noutbuk", 8000000)
+print("Toliq narx:", m.toliq_narx())
+
+#3
+
+class Mahsulot:
+    def __init__(self, narx):
+        self._narx = narx
+m = Mahsulot(50000)
+m._narx = -10000
+print("O'zgartirilgan _narx:", m._narx)
+
+#4
+
+class Talaba:
+    def __init__(self, ism, guruh):
+        self.ism = ism
+        self._guruh = guruh  
+    def tanishtir(self):  
+        print(f"Men {self.ism}, {self._guruh}-guruh talabasiman.")
+t = Talaba("Azizbek", "18")
+t.tanishtir()
+
+#5
+
+class Avtomobil:
+    def __init__(self, nomi, probeg=0):
+        self.nomi = nomi
+        self._probeg = probeg 
+
+    def yur(self, km): 
+        if km > 0:
+            self._probeg += km
+            print(f"{self.nomi} {km} km yurdi. Jami probeg: {self._probeg} km")
+        else:
+            print("Masofa musbat son boglishi kerak.")
+a = Avtomobil("Cobalt", 12000)
+a.yur(150)
+a.yur(50)
+
+#6
+
+class Foydalanuvchi:
+    def __init__(self, login, parol):
+        self.login = login
+        self.__parol = parol  
+f = Foydalanuvchi("Abu_2026", "maxfiy123")
+print(f.__dict__)
+
+
+#7
+
+class Foydalanuvchi:
+    def __init__(self, login, parol):
+        self.login = login
+        self.__parol = parol
+f = Foydalanuvchi("Abu_2026", "maxfiy123")
+print("f.__parol mavjudmi", hasattr(f, "__parol")) 
+print("f._Foydalanuvchi__parol mavjudmi", hasattr(f, "_Foydalanuvchi__parol"))
+print("Qiymati:", getattr(f, "_Foydalanuvchi__parol"))
+
+
+#8
 class Hayvon:
-    def __init__(self, nom ):
-        self._nom = nom 
-
-class It(Hayvon):
+    def __init__(self, nom):
+        self._nom = nom  
+class Mushuk(Hayvon):
+    def __init__(self, nom):
+        super().__init__(nom)
     def ovoz(self):
-        return f"{self._nom}: Vov!"
-print(It("Ali").ovoz())
+        print(f"{self._nom} Miyov!")
+m = Mushuk("Mosh")
+m.ovoz()
 
-
-
-
-
+#9
+class Xodim:
+    def __init__(self, id_raqam, maosh):
+        self.__id = id_raqam  
+        self._maosh = maosh
+class Menejer(Xodim):
+    def tekshir(self):
+        print("Maosh:", self._maosh)       
+        print("ID:", self._Xodim__id)      
+m = Menejer(101, 7000000)
+m.tekshir()
