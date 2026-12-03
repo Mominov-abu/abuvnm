@@ -1,7 +1,8 @@
+from pathlib import Path
 from PIL import Image
 
 
-def rasmni_ikkilik_art_qil(rasm_yoli, kenglik=100, chiqish_fayli="natija.txt"):
+def rasmni_ikkilik_art_qil(rasm_yoli, kenglik=110, chiqish_fayli="natija.txt"):
     img = Image.open(rasm_yoli).convert("L")
 
     w, h = img.size
@@ -27,8 +28,10 @@ def rasmni_ikkilik_art_qil(rasm_yoli, kenglik=100, chiqish_fayli="natija.txt"):
     natija_matn = "\n".join(qatorlar)
     print(natija_matn)
 
-    with open(chiqish_fayli, "w", encoding="utf-8") as f:
+    saqlash_yoli = Path(__file__).parent / chiqish_fayli
+    with open(saqlash_yoli, "w", encoding="utf-8") as f:
         f.write(natija_matn)
 
 
-rasmni_ikkilik_art_qil("Rasim.jpg", kenglik=110)
+rasm_yoli = Path(__file__).parent / "Rasim.jpg"
+rasmni_ikkilik_art_qil(rasm_yoli, kenglik=110)
