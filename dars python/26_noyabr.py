@@ -114,39 +114,37 @@
 
 
 
-class Talaba:
-    universitet = "IDU"            # class xususiyati
-    talabalar_soni = 0             # class xususiyati
+# class Talaba:
+#     universitet = "IDU"            # class xususiyati
+#     talabalar_soni = 0             # class xususiyati
  
-    def __init__(self, ism):
-        self.ism = ism             # obyekt xususiyati
-        Talaba.talabalar_soni += 1
+#     def __init__(self, ism):
+#         self.ism = ism             # obyekt xususiyati
+#         Talaba.talabalar_soni += 1
 
-t = Talaba("Gulnora")               
-setattr(t, "kurs", 3)
-print(t.__dict__) # lug'at
-print(getattr(t,"kurs"))            # 3
-print(hasattr(t, "telefon"))      # False
-print(getattr(t, "telefon", "yo'q"))   # yo'q
-delattr(t, "kurs") # del t.kurs
-print(vars(t))                    # {'ism': 'Gulnora'}
-
-
-#Oxshashlari 
-
-a = Talaba("Abu")
-print(vars(a))
-print(a.__dict__)
-setattr(a, "yosh",18)
-print(vars(a))
-print(getattr(a, "ism"))
-print(getattr(a,"kurs","O'qimaydi!"))
-print(vars(a))
-print(hasattr(a,"guruh"))
-delattr(a,"yosh")
-print(a.__dict__)
+# t = Talaba("Gulnora")               
+# setattr(t, "kurs", 3)
+# print(t.__dict__) # lug'at
+# print(getattr(t,"kurs"))            # 3
+# print(hasattr(t, "telefon"))      # False
+# print(getattr(t, "telefon", "yo'q"))   # yo'q
+# delattr(t, "kurs") # del t.kurs
+# print(vars(t))                    # {'ism': 'Gulnora'}
 
 
+# #Oxshashlari 
+
+# a = Talaba("Abu")
+# print(vars(a))
+# print(a.__dict__)
+# setattr(a, "yosh",18)
+# print(vars(a))
+# print(getattr(a, "ism"))
+# print(getattr(a,"kurs","O'qimaydi!"))
+# print(vars(a))
+# print(hasattr(a,"guruh"))
+# delattr(a,"yosh")
+# print(a.__dict__)
 
 
 
@@ -161,3 +159,126 @@ print(a.__dict__)
 
 # print(a.__dict__,b.__dict__)
 # print(Talaba.__dict__)
+
+
+
+
+
+# class Talaba:
+#     def __init__(self, ism , yosh): #konstruktor
+#         self.ism = ism 
+#         self.yosh = yosh
+#         Talaba.sanoq += 1
+
+#     # Obyekt metodi
+#     def info(self):
+#         print(self.ism, self.yosh)
+    
+#     # Class metodi
+#     @classmethod
+#     def malumot(cls):
+#         print(cls.sanoq)
+#     # Statik metod
+#     @staticmethod
+#     def otdimi(ball):
+#         return ball >= 60
+    
+# t1 = Talaba("Abduvali",78)
+# t2 = Talaba("Vali",57)
+
+# t1.info() # Obyekt metod
+# Talaba.malumot() # Class metod
+# print(Talaba.otdimi(t1.ball)) # Statik metod
+
+
+
+# ------------------------------------------- VAZIFA --------------------------------------------
+
+
+#Mahsulot classida yaratilgan mahsulotlar soni va ularning umumiy narxini class
+#xususiyatlarida yig'ib boring.
+# class Mahsulot:
+#     jami_soni = 0
+#     umumiy_narx = 0
+#     def __init__(self, nom, narx):
+#         self.nom = nom
+#         self.narx = narx
+#         Mahsulot.jami_soni += 1
+#         Mahsulot.umumiy_narx += narx
+# m1 = Mahsulot("Kitob", 45000)
+# m2 = Mahsulot("Daftar", 12000)
+# m3 = Mahsulot("Ruchka", 5000)
+# print("Yaratilgan mahsulotlar soni:", Mahsulot.jami_soni)  
+# print("Mahsulotlarning umumiy narxi:", Mahsulot.umumiy_narx) 
+
+
+
+#Umumiy ro'yxat xatosini (class xususiyati ro'yxat bo'lganda) ko'rsating va uni
+#obyekt xususiyatiga o'tkazib to'g'rilang.
+
+# class Mahsulot:
+#     xususiyatlar = []
+#     def __init__(self, nom):
+#         self.nom = nom
+# m1 = Mahsulot("Noutbuk")
+# m2 = Mahsulot("Telefon")
+# m1.xususiyatlar.append("SSD")
+# print(m1.xususiyatlar)  
+# print(m2.xususiyatlar) 
+
+#4.2. getattr, setattr, hasattr, delattr
+#Talaba obyektining foydalanuvchi kiritgan nomdagi xususiyatini getattr( bilan
+#chiqaring; yo'q bo'lsa, "Topilmadi" deb chiqaring.
+
+# class Talaba:
+#     def __init__(self, ism, yosh, kurs):
+#         self.ism = ism
+#         self.yosh = yosh
+#         self.kurs = kurs
+# talaba = Talaba("Ali", 20, 3)
+# xususiyat_nomi = input("Qaysi xususiyatni ko'rmoqchisiz? ").strip()
+# qiymat = getattr(talaba, xususiyat_nomi, "Topilmadi")
+# print(qiymat)
+
+
+
+#Lug'atdagi barcha kalit-qiymatlarni setattr( yordamida obyekt xususiyatlariga aylantiring 
+
+# class Talaba:
+#     def __init__(self, ism):
+#         self.ism = ism
+# talaba = Talaba("Madina")
+# malumotlar = {
+#     "yosh": 20,"kurs": 3,"fakultet":"Dasturiy injiniring","stipendiya": True,
+# }
+
+# for kalit, qiymat in malumotlar.items():
+#     setattr(talaba, kalit, qiymat)
+
+# print(talaba.ism)      
+# print(talaba.yosh)     
+# print(talaba.kurs)     
+# print(talaba.fakultet)  
+# print(vars(talaba)) 
+
+
+
+# # Obyektda "telefon" xususiyati bo'lmasa, hasattr( bilan tekshirib, uni go'shing.
+
+# class Talaba:
+#     def __init__(self, ism, kurs):
+#         self.ism = ism
+#         self.kurs = kurs
+# talaba = Talaba("Zarina", 2)
+# if not hasattr(talaba, "telefon"):
+#     setattr(talaba, "telefon", "+998901234567")
+# print(talaba.telefon) 
+# print(vars(talaba))    
+
+
+# #Obyektning barcha xususiyatlarini vars( yordamida "nom: qiymat" ko'rinishida
+# #chigaring.
+
+
+
+
