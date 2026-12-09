@@ -1810,108 +1810,163 @@
 
 
 #1
-class Kitob:
-    def __init__(self, nomi, muallif, inventar_raqam):
-        self.nomi = nomi 
-        self.muallif = muallif  
-        self._inventar_raqam = inventar_raqam  
-    def malumot(self):
-        print(f"Kitob: {self.nomi}, Muallif: {self.muallif}, Inventar: {self._inventar_raqam}")
-k = Kitob("Maktab seryali", "Abdurahmon aka", "XM-001")
-k.malumot()
+# class Kitob:
+#     def __init__(self, nomi, muallif, inventar_raqam):
+#         self.nomi = nomi 
+#         self.muallif = muallif  
+#         self._inventar_raqam = inventar_raqam  
+#     def malumot(self):
+#         print(f"Kitob: {self.nomi}, Muallif: {self.muallif}, Inventar: {self._inventar_raqam}")
+# k = Kitob("Maktab seryali", "Abdurahmon aka", "XM-001")
+# k.malumot()
 
-#2
+# #2
 
-class Mahsulot:
-    def __init__(self, nomi, narx):
-        self.nomi = nomi
-        self._narx = narx  
-    def _qqs(self): 
-        return self._narx * 0.12
-    def toliq_narx(self): 
-        return self._narx + self._qqs()
-m = Mahsulot("Noutbuk", 8000000)
-print("Toliq narx:", m.toliq_narx())
+# class Mahsulot:
+#     def __init__(self, nomi, narx):
+#         self.nomi = nomi
+#         self._narx = narx  
+#     def _qqs(self): 
+#         return self._narx * 0.12
+#     def toliq_narx(self): 
+#         return self._narx + self._qqs()
+# m = Mahsulot("Noutbuk", 8000000)
+# print("Toliq narx:", m.toliq_narx())
 
-#3
+# #3
 
-class Mahsulot:
-    def __init__(self, narx):
-        self._narx = narx
-m = Mahsulot(50000)
-m._narx = -10000
-print("O'zgartirilgan _narx:", m._narx)
+# class Mahsulot:
+#     def __init__(self, narx):
+#         self._narx = narx
+# m = Mahsulot(50000)
+# m._narx = -10000
+# print("O'zgartirilgan _narx:", m._narx)
 
-#4
+# #4
 
-class Talaba:
-    def __init__(self, ism, guruh):
-        self.ism = ism
-        self._guruh = guruh  
-    def tanishtir(self):  
-        print(f"Men {self.ism}, {self._guruh}-guruh talabasiman.")
-t = Talaba("Azizbek", "18")
-t.tanishtir()
+# class Talaba:
+#     def __init__(self, ism, guruh):
+#         self.ism = ism
+#         self._guruh = guruh  
+#     def tanishtir(self):  
+#         print(f"Men {self.ism}, {self._guruh}-guruh talabasiman.")
+# t = Talaba("Azizbek", "18")
+# t.tanishtir()
 
-#5
+# #5
 
-class Avtomobil:
-    def __init__(self, nomi, probeg=0):
-        self.nomi = nomi
-        self._probeg = probeg 
+# class Avtomobil:
+#     def __init__(self, nomi, probeg=0):
+#         self.nomi = nomi
+#         self._probeg = probeg 
 
-    def yur(self, km): 
-        if km > 0:
-            self._probeg += km
-            print(f"{self.nomi} {km} km yurdi. Jami probeg: {self._probeg} km")
-        else:
-            print("Masofa musbat son boglishi kerak.")
-a = Avtomobil("Cobalt", 12000)
-a.yur(150)
-a.yur(50)
+#     def yur(self, km): 
+#         if km > 0:
+#             self._probeg += km
+#             print(f"{self.nomi} {km} km yurdi. Jami probeg: {self._probeg} km")
+#         else:
+#             print("Masofa musbat son boglishi kerak.")
+# a = Avtomobil("Cobalt", 12000)
+# a.yur(150)
+# a.yur(50)
 
-#6
+# #6
 
-class Foydalanuvchi:
-    def __init__(self, login, parol):
-        self.login = login
-        self.__parol = parol  
-f = Foydalanuvchi("Abu_2026", "maxfiy123")
-print(f.__dict__)
-
-
-#7
-
-class Foydalanuvchi:
-    def __init__(self, login, parol):
-        self.login = login
-        self.__parol = parol
-f = Foydalanuvchi("Abu_2026", "maxfiy123")
-print("f.__parol mavjudmi", hasattr(f, "__parol")) 
-print("f._Foydalanuvchi__parol mavjudmi", hasattr(f, "_Foydalanuvchi__parol"))
-print("Qiymati:", getattr(f, "_Foydalanuvchi__parol"))
+# class Foydalanuvchi:
+#     def __init__(self, login, parol):
+#         self.login = login
+#         self.__parol = parol  
+# f = Foydalanuvchi("Abu_2026", "maxfiy123")
+# print(f.__dict__)
 
 
-#8
-class Hayvon:
-    def __init__(self, nom):
-        self._nom = nom  
-class Mushuk(Hayvon):
-    def __init__(self, nom):
-        super().__init__(nom)
-    def ovoz(self):
-        print(f"{self._nom} Miyov!")
-m = Mushuk("Mosh")
-m.ovoz()
+# #7
 
-#9
-class Xodim:
-    def __init__(self, id_raqam, maosh):
-        self.__id = id_raqam  
-        self._maosh = maosh
-class Menejer(Xodim):
-    def tekshir(self):
-        print("Maosh:", self._maosh)       
-        print("ID:", self._Xodim__id)      
-m = Menejer(101, 7000000)
-m.tekshir()
+# class Foydalanuvchi:
+#     def __init__(self, login, parol):
+#         self.login = login
+#         self.__parol = parol
+# f = Foydalanuvchi("Abu_2026", "maxfiy123")
+# print("f.__parol mavjudmi", hasattr(f, "__parol")) 
+# print("f._Foydalanuvchi__parol mavjudmi", hasattr(f, "_Foydalanuvchi__parol"))
+# print("Qiymati:", getattr(f, "_Foydalanuvchi__parol"))
+
+
+# #8
+# class Hayvon:
+#     def __init__(self, nom):
+#         self._nom = nom  
+# class Mushuk(Hayvon):
+#     def __init__(self, nom):
+#         super().__init__(nom)
+#     def ovoz(self):
+#         print(f"{self._nom} Miyov!")
+# m = Mushuk("Mosh")
+# m.ovoz()
+
+# #9
+# class Xodim:
+#     def __init__(self, id_raqam, maosh):
+#         self.__id = id_raqam  
+#         self._maosh = maosh
+# class Menejer(Xodim):
+#     def tekshir(self):
+#         print("Maosh:", self._maosh)       
+#         print("ID:", self._Xodim__id)      
+# m = Menejer(101, 7000000)
+# m.tekshir()
+
+
+
+
+
+
+
+
+
+# ---------------------------- 9 - dekabr -----------------------
+
+# #pythonda vorislik mavzusi 
+
+# # class Shaxs:
+# #     def __init__(self, ism, yosh):
+# #         self.ism = ism
+# #         self.yosh = yosh
+
+# #     def tanishtir(self):
+# #         return f"Men {self.ism}, {self.yosh} yoshdaman"
+
+# # class Talaba(Shaxs):
+# #     def tanishtir_kuchli(self):
+# #         return "Barchasi bor"
+# #     # pass
+# # t = Talaba("Abu", 19)
+# # print(t.tanishtir())
+# # print(t.tanishtir_kuchli())
+
+
+
+
+
+# class Shaxs:
+#     def __init__(self, ism, yosh):
+#         self.ism = ism
+#         self.yosh = yosh
+
+#     def tanishtir(self):
+#         return f"Men {self.ism}, {self.yosh} yoshdaman"
+
+# class Talaba(Shaxs):
+#     def __init__(self, ism, yosh, kurs):
+#         super().__init__(ism, yosh)
+#         self.kurs = kurs
+
+#     def malumot(self):
+#         return f"{super().tanishtir()}, {self.kurs}-kursman"
+    
+#     def tanishtir(self):
+#         return f"yangi metod qoshildi"
+    
+# t = Talaba("Abu", 19)
+# print(t.malumot())
+# print(t.tanishtir())
