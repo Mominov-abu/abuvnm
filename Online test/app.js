@@ -55,4 +55,97 @@ document.addEventListener("DOMContentLoaded", function () {
       </div>
     `;
   }).join("");
+
+  // Profil va kirish oynasi
+  const profileBtn = document.getElementById("profileBtn");
+  const openLoginBtn = document.getElementById("openLoginBtn");
+  const logoutBtn = document.getElementById("logoutBtn");
+
+  const loginModal = document.getElementById("loginModal");
+  const closeLoginBtn = document.getElementById("closeLoginBtn");
+  const loginForm = document.getElementById("loginForm");
+  const loginName = document.getElementById("loginName");
+  const loginEmail = document.getElementById("loginEmail");
+
+  const profileModal = document.getElementById("profileModal");
+  const closeProfileBtn = document.getElementById("closeProfileBtn");
+  const profileInfoBox = document.getElementById("profileInfoBox");
+
+  function renderProfile() {
+    const name = localStorage.getItem("student_name");
+    if (name) {
+      profileBtn.textContent = name;
+      openLoginBtn.hidden = true;
+      logoutBtn.hidden = false;
+    } else {
+      profileBtn.textContent = "Mehmon";
+      openLoginBtn.hidden = false;
+      logoutBtn.hidden = true;
+    }
+  }
+
+  openLoginBtn.addEventListener("click", function () {
+    loginModal.hidden = false;
+  });
+
+  closeLoginBtn.addEventListener("click", function () {
+    loginModal.hidden = true;
+  });
+
+  loginModal.addEventListener("click", function (e) {
+    if (e.target === loginModal) {
+      loginModal.hidden = true;
+    }
+  });
+
+  loginForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    const name = loginName.value.trim();
+    const email = loginEmail.value.trim();
+    if (!name) return;
+
+    localStorage.setItem("student_name", name);
+    localStorage.setItem("student_email", email);
+    loginForm.reset();
+    loginModal.hidden = true;
+    renderProfile();
+  });
+
+  logoutBtn.addEventListener("click", function () {
+    localStorage.removeItem("student_name");
+    localStorage.removeItem("student_email");
+    renderProfile();
+  });
+
+  profileBtn.addEventListener("click", function () {
+    const name = localStorage.getItem("student_name");
+    const email = localStorage.getItem("student_email");
+
+    if (name) {
+      profileInfoBox.innerHTML = `
+        <p><strong>Holat:</strong> Kirilgan</p>
+        <p><strong>Ism:</strong> ${name}</p>
+        <p><strong>Email:</strong> ${email || "Kiritilmagan"}</p>
+      `;
+    } else {
+      profileInfoBox.innerHTML = `
+        <p>Siz hozir <strong>Mehmon</strong> sifatida kirgansiz.</p>
+        <p>Profilga kirish uchun yuqoridagi <strong>Kirish</strong> tugmasini bosing.</p>
+      `;
+    }
+
+    profileModal.hidden = false;
+  });
+
+  closeProfileBtn.addEventListener("click", function () {
+    profileModal.hidden = true;
+  });
+
+  profileModal.addEventListener("click", function (e) {
+    if (e.target === profileModal) {
+      profileModal.hidden = true;
+    }
+  });
+
+  renderProfile();
 });
