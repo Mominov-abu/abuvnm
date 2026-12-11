@@ -1970,3 +1970,79 @@
 # t = Talaba("Abu", 19)
 # print(t.malumot())
 # print(t.tanishtir())
+
+
+
+#1
+class Transport:
+    def __init__(self, nom, tezlik):
+        self.nom = nom
+        self.tezlik = tezlik
+
+class Velosiped(Transport):
+    pass
+
+velosiped = Velosiped("Trek", 25)
+print("Nomi:", velosiped.nom)
+print("Tezligi:", velosiped.tezlik)
+print("Barcha atributlar:", velosiped.__dict__)
+print("nom atributi bormi", hasattr(velosiped, "nom"))
+print("tezlik atributi bormi", hasattr(velosiped, "tezlik"))
+
+
+
+#2
+class Qurilma:
+    def __init__(self, brend, model):
+        self.brend = brend
+        self.model = model
+    def malumot(self):
+        return f"{self.brend} {self.model}"
+class Telefon(Qurilma):
+    def qongiroq_qil(self, raqam):
+        return f"{self.malumot()} orqali {raqam} raqamiga qongiroq qilyapmiz"
+class Noutbuk(Qurilma):
+    def kod_yoz(self, til):
+        return f"{self.malumot()} da {til} tilida kod yozyapman"
+tel = Telefon("Samsung", "Galaxy S24")
+nout = Noutbuk("Lenovo", "qanaqadir")
+print(tel.malumot())
+print(tel.qongiroq_qil("+998 93 079 40 07"))
+
+print(nout.malumot())
+print(nout.kod_yoz("Python"))
+
+#3
+
+class Xodim:
+    def __init__(self, ism, maosh):
+        self.ism = ism
+        self.maosh = maosh
+class Dasturchi(Xodim):
+    def __init__(self, ism, maosh, til):
+        super().__init__(ism, maosh) 
+        self.til = til
+d = Dasturchi("Abu", 1500, "Python")
+print(d.ism) 
+
+#4
+class Mahsulot:
+    def __init__(self, nomi, narx):
+        self.nomi = nomi
+        self.narx = narx
+class Oziq_ovqat(Mahsulot):
+    def __init__(self, nomi, narx, muddat):
+        super().__init__(nomi, narx)
+        self.muddat = muddat
+    def malumot(self):
+        return f"Oziq-ovqat: {self.nomi}, Narxi: {self.narx}, Skidkada: {self.muddat}"
+class Kiyim(Mahsulot):
+    def __init__(self, nomi, narx, olcham):
+        super().__init__(nomi, narx)
+        self.olcham = olcham
+    def malumot(self):
+        return f"Kiyim: {self.nomi}, Narxi: {self.narx}, O'lchami: {self.olcham}"
+sut = Oziq_ovqat("Sut", 12000, "7 kun")
+futbolka = Kiyim("Futbolka", 85000, "L")
+print(sut.malumot())
+print(futbolka.malumot())
